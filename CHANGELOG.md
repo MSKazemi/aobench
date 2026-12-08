@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed — security policy reflects shipped services
+
+- Document the REST, MCP, and leaderboard admin surfaces and their authentication
+  behavior in `SECURITY.md`, including REST's open development mode. Direct
+  vulnerability reports to GitHub's private reporting form (issue #113).
+
 ### Changed — ROADMAP.md carries a generated, dated status block
 
 - `ROADMAP.md` now opens with a **Current status** block (latest release, corpus counts
