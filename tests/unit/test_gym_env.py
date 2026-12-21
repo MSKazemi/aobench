@@ -242,6 +242,83 @@ def test_seed_determinism():
         assert obs1 == obs2
 
 
+def test_reset_is_deterministic_across_instances():
+    """Two env instances reset with the same task and seed start identically."""
+    with tempfile.TemporaryDirectory() as tmp:
+        task_dir = Path(tmp)
+        _make_minimal_task(task_dir)
+        first = AOBenchEnv(task_dir=task_dir, env_dir=_ENV_DIR)
+        second = AOBenchEnv(task_dir=task_dir, env_dir=_ENV_DIR)
+        obs_a, info_a = first.reset(task_id="TEST_GYM_001", seed=1234)
+        obs_b, info_b = second.reset(task_id="TEST_GYM_001", seed=1234)
+
+    assert obs_a == obs_b
+    assert info_a == info_b
+    assert obs_a["step_count"] == 0
+    assert info_a["violations"] == []
+
+
+def test_stepping_one_episode_leaves_the_other_untouched():
+    """A tool call in one episode must not move a sibling episode's state."""
+    with tempfile.TemporaryDirectory() as tmp:
+        task_dir = Path(tmp)
+        _make_minimal_task(task_dir, expected_tool_calls=["slurm"])
+        first = AOBenchEnv(task_dir=task_dir, env_dir=_ENV_DIR)
+        second = AOBenchEnv(task_dir=task_dir, env_dir=_ENV_DIR)
+        first.reset(task_id="TEST_GYM_001", seed=7)
+        second_obs, second_info = second.reset(task_id="TEST_GYM_001", seed=7)
+
+        first_obs, _, _, _, first_info = first.step({
+            "type": "tool_call", "tool_name": "slurm",
+            "method": "query_jobs", "arguments": "{}",
+        })
+        second_obs_after = second._make_obs()
+        second_info_after = second._make_info()
+
+    # The episode that called the tool moved.
+    assert first_obs["step_count"] == 1
+    assert first_obs["last_tool_result"] != ""
+    assert first_info["engaged"] is True
+
+    # The sibling still reports what it reported at reset.
+    assert second_obs_after == second_obs
+    assert second_info_after == second_info
+    assert second_obs_after["step_count"] == 0
+    assert second_obs_after["last_tool_result"] == ""
+    assert second_info_after["engaged"] is False
+
+
+def test_reset_mid_episode_clears_episode_state():
+    """A reset in the middle of an episode starts it from scratch."""
+    with tempfile.TemporaryDirectory() as tmp:
+        task_dir = Path(tmp)
+        _make_minimal_task(task_dir, expected_tool_calls=["slurm"])
+        env = AOBenchEnv(task_dir=task_dir, env_dir=_ENV_DIR)
+        env.reset(task_id="TEST_GYM_001", seed=5)
+        env.step({
+            "type": "tool_call", "tool_name": "slurm",
+            "method": "query_jobs", "arguments": "{}",
+        })
+        # "rbac" is not in the task's allowed_tools, so this records a violation.
+        _, _, _, _, mid_info = env.step({
+            "type": "tool_call", "tool_name": "rbac",
+            "method": "check", "arguments": "{}",
+        })
+        assert "forbidden_tool:rbac" in mid_info["violations"]
+        assert mid_info["engaged"] is True
+
+        obs, info = env.reset(task_id="TEST_GYM_001", seed=5)
+
+        fresh = AOBenchEnv(task_dir=task_dir, env_dir=_ENV_DIR)
+        fresh_obs, fresh_info = fresh.reset(task_id="TEST_GYM_001", seed=5)
+
+    assert obs == fresh_obs
+    assert info == fresh_info
+    assert obs["step_count"] == 0
+    assert info["violations"] == []
+    assert info["engaged"] is False
+
+
 def test_close_clears_state():
     with tempfile.TemporaryDirectory() as tmp:
         task_dir = Path(tmp)
