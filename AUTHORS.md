@@ -157,7 +157,7 @@ Added when a first PR merges, newest last.
   closed with a 4%-tolerance gate so ordinary suite growth doesn't force a doc edit for
   every new test ([PR #83](https://github.com/MSKazemi/aobench/pull/83)).
 
-- **[@userfypp](https://github.com/userfypp)** — wrote **AOBench's first corpus
+- **[@73is37backwards](https://github.com/73is37backwards)** — wrote **AOBench's first corpus
   contribution from outside the project**: `DOCS_USR_002`
   ([PR #78](https://github.com/MSKazemi/aobench/pull/78)), a PII storage-compliance task
   against `env_21`, closing the `DOCS_USR` half of
@@ -291,7 +291,7 @@ is now a fix on `main`.
   not, and had been depressing aggregates unnoticed. Five defects from one submission,
   right about all of them.
 
-- **userfypp** ([@userfypp](https://github.com/userfypp)) — took the DOCS_USR cell on
+- **73is37backwards** ([@73is37backwards](https://github.com/73is37backwards)) — took the DOCS_USR cell on
   [#26](https://github.com/MSKazemi/aobench/issues/26), checked the proposed task against
   `env_21` **before** writing the spec, and stopped when the gold answer turned out to be
   unreachable. `MockDocsTool._retrieve` matched on a document's full text and then returned
@@ -302,6 +302,12 @@ is now a fix on `main`.
   lives late in a long document, under a comment that read as though it were intentional.
   Snippets are now windows centred on the most selective matched term, with regression
   tests in `tests/unit/test_docs_tool_snippet.py` built from the exact queries reported.
+
+- **Sai Nikhil Kunapareddy** ([@nikhil-kunapareddy](https://github.com/nikhil-kunapareddy)) —
+  submitted three `qwen3.5:9b` runs ([#89](https://github.com/MSKazemi/aobench/issues/89)) with a hard-fail breakdown that
+  exposed two defects: invented tool names are scored as access violations, and malformed
+  tool arguments drop the task from the run. The second is fixed; the first is open in
+  [#91](https://github.com/MSKazemi/aobench/issues/91).
 
 ## Design and interoperability
 
