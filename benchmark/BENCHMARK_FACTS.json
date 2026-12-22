@@ -43,7 +43,7 @@
     "facility"
   ],
   "test_files_total": 96,
-  "tests_collected": 1673,
+  "tests_collected": 1715,
   "python_requires": ">=3.10",
   "license": "Apache-2.0"
 }
