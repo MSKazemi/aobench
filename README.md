@@ -137,7 +137,7 @@ AOBench/
 ├── prompts/judge/          # LLM-judge rubric + error taxonomy templates
 ├── docs/                   # Documentation (see Documentation section)
 ├── scripts/                # Bundle generation, validity gates, rubric tooling
-└── tests/                  # 95 test files, ~1683 tests (unit + integration)
+└── tests/                  # 95 test files, ~1693 tests (unit + integration)
 ```
 
 ## Quick start
@@ -497,3 +497,15 @@ The source is mirrored at <https://gitlab.com/mskazemi/aobench>.
 ## License
 
 Apache 2.0 — see [LICENSE](LICENSE).
+
+<!-- legal-notice: start -->
+### Legal notice and responsible use
+
+The materials in this repository are made available without warranties to the extent permitted by applicable law. **Please read the [Disclaimer and Responsible-Use Notice](DISCLAIMER.md)** before relying on or deploying them. This notice does not change any existing software license or limit rights that cannot legally be waived.
+<!-- legal-notice: end -->
+
+<!-- risk-guidance: start -->
+### Operational safety and limitations
+
+Before connecting accounts, running automation, relying on consequential outputs, or using production systems, review [project-specific safety risks and pre-deployment checks](SAFETY.md). The checklist describes precautions to **verify**, not a certification that the software currently enforces every safeguard.
+<!-- risk-guidance: end -->

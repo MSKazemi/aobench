@@ -31,6 +31,50 @@
   Default `all` batches and unfiltered robustness suites similarly contain 88 rather
   than 90 tasks; compare runs with the same eligible task set.
 
+### Changed — ROADMAP.md carries a generated, dated status block
+
+- `ROADMAP.md` now opens with a **Current status** block (latest release, corpus counts
+  from the generated `benchmark/BENCHMARK_FACTS.json`, epic progress, and open issues per
+  milestone) with a `Last updated (UTC)` stamp. `scripts/gen_roadmap.py` writes it
+  (`make roadmap`). The stamp moves only when the content changes.
+- New `roadmap-sync` workflow regenerates the block every Monday, after each published
+  release, and on demand, then proposes the change as a pull request. It never pushes to
+  `main`.
+- Corrected stale roadmap text: v0.4 is released (v0.4.0, v0.4.1), not "in progress on a
+  feature branch", and the next-milestones list no longer points to closed issues (#6, #8).
+
+### Fixed — unreleased docs no longer publish under the release label
+
+- Pushes to `main` now deploy the documentation to `/aobench/main/` instead of
+  overwriting the current release version and the `latest` alias. Only a release tag
+  moves `latest`, sets the default version and refreshes the root discovery files, so
+  `/aobench/latest/` always describes a released corpus (issue #94).
+- Tag deploys use the bare version (`0.5.0` for tag `v0.5.0`), matching the existing
+  docs versions and the root-sitemap step that looks them up.
+
+### Fixed — versioned documentation URLs no longer lose the path separator
+
+- Normalize mike's slashless versioned `site_url` before appending paths in the theme
+  override. The `llms.txt` alternate, Twitter preview image, changelog banner link, and
+  breadcrumb ancestor URLs now resolve under `/aobench/latest/` instead of malformed
+  paths such as `/aobench/latestllms.txt`.
+- Exclude `docs/overrides/**` from published documentation so raw Jinja source is not
+  exposed as a public page.
+- Extend the SEO gate with a no-trailing-slash versioned build and site-wide assertions
+  for these URLs, including breadcrumb resolution and the override-source leak.
+
+### Fixed — structured data now matches Google's breadcrumb and Dataset requirements
+
+- Breadcrumb JSON-LD now emits only real navigable ancestors, gives every emitted
+  `ListItem` an absolute `item` URL, and keeps positions contiguous when a grouping
+  section has no index page. The docs homepage no longer publishes an ineligible
+  single-item `BreadcrumbList`.
+- The AOBench `Dataset.creator` is explicitly typed as `Person`, and structured
+  discovery surfaces now report the current 90-task corpus.
+- `scripts/seo_check.py` now audits JSON-LD on every built documentation page, including
+  breadcrumb shape/link resolution and typed Dataset creators/distributions, so this
+  Search Console failure class is regression-gated.
+
 ### Added — a second README demo, recorded on Windows
 
 - `docs/assets/demo-windows.gif` ([issue #9](https://github.com/MSKazemi/aobench/issues/9),

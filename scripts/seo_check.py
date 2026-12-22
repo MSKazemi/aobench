@@ -10,6 +10,8 @@ Run after `mkdocs build`::
 
     python scripts/seo_check.py            # check ./site
     python scripts/seo_check.py --site-dir some/other/site
+    python scripts/seo_check.py --site-dir site-versioned \\
+        --base-url https://mskazemi.com/aobench/latest/
 
 Exits 1 on any failure.
 """
@@ -21,6 +23,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,7 +35,6 @@ REQUIRED_SCHEMA_TYPES = {
     "Person",
     "WebSite",
     "TechArticle",
-    "BreadcrumbList",
 }
 
 #: Crawlers that must not be blocked. Being absent from robots.txt is fine (the
@@ -63,8 +65,15 @@ KEY_PAGES = [
 
 
 class Checker:
-    def __init__(self, site: Path) -> None:
+    def __init__(self, site: Path, base_url: str) -> None:
         self.site = site
+        self.base_url = base_url.rstrip("/") + "/"
+        parsed_base = urlparse(self.base_url)
+        if parsed_base.scheme != "https" or not parsed_base.netloc:
+            raise ValueError(f"base URL must be absolute https: {self.base_url}")
+        self.base_scheme = parsed_base.scheme
+        self.base_netloc = parsed_base.netloc
+        self.base_path = parsed_base.path
         self.failures: list[str] = []
         self.passes = 0
 
@@ -107,6 +116,11 @@ class Checker:
             all(u.startswith("https://") for u in locs),
             "every sitemap URL is absolute https",
         )
+        self.check(
+            all(u.startswith(self.base_url) for u in locs),
+            "every sitemap URL uses the expected site base",
+            self.base_url,
+        )
 
     def check_llms_txt(self) -> None:
         path = self.site / "llms.txt"
@@ -141,6 +155,14 @@ class Checker:
                 f"only {n_bytes:,} bytes — did the concatenation break?",
             )
 
+    def check_template_leaks(self) -> None:
+        leaked = self.site / "overrides" / "main.html"
+        self.check(
+            not leaked.exists(),
+            "raw theme override is not published as documentation",
+            str(leaked),
+        )
+
     def check_page(self, rel: str) -> None:
         path = self.site / rel
         if not path.is_file():
@@ -173,13 +195,149 @@ class Checker:
             for node in data.get("@graph", [data]):
                 if isinstance(node, dict) and "@type" in node:
                     types.add(str(node["@type"]))
-        missing = REQUIRED_SCHEMA_TYPES - types
+        required = set(REQUIRED_SCHEMA_TYPES)
+        if rel != "index.html":
+            required.add("BreadcrumbList")
+        missing = required - types
         self.check(not missing, f"{rel}: JSON-LD schema types", f"missing {sorted(missing)}")
+
+    def _breadcrumb_target_exists(self, url: str) -> bool:
+        parsed = urlparse(url)
+        if parsed.scheme != self.base_scheme or parsed.netloc != self.base_netloc:
+            return False
+        if not parsed.path.startswith(self.base_path):
+            return False
+        suffix = parsed.path[len(self.base_path) :].lstrip("/")
+        if not suffix:
+            return (self.site / "index.html").is_file()
+        target = self.site / suffix
+        if parsed.path.endswith("/"):
+            target = target / "index.html"
+        return target.is_file()
+
+    def check_structured_data(self, rel: str, html: str) -> None:
+        blocks = re.findall(
+            r'<script type=[\'"]?application/ld\+json[\'"]?>(.*?)</script>',
+            html,
+            re.DOTALL,
+        )
+        nodes: list[dict[str, object]] = []
+        for block in blocks:
+            try:
+                data = json.loads(block)
+            except json.JSONDecodeError:
+                continue
+            if not isinstance(data, dict):
+                continue
+            graph = data.get("@graph", [data])
+            if isinstance(graph, list):
+                nodes.extend(node for node in graph if isinstance(node, dict))
+
+        breadcrumbs = [node for node in nodes if node.get("@type") == "BreadcrumbList"]
+        if rel == "index.html":
+            self.check(
+                not breadcrumbs,
+                f"{rel}: homepage omits single-item BreadcrumbList",
+                "Google requires at least two ListItems",
+            )
+        else:
+            self.check(bool(breadcrumbs), f"{rel}: has BreadcrumbList")
+
+        for breadcrumb in breadcrumbs:
+            items = breadcrumb.get("itemListElement")
+            valid_items = isinstance(items, list) and len(items) >= 2
+            self.check(valid_items, f"{rel}: breadcrumb has at least two ListItems")
+            if not valid_items:
+                continue
+
+            positions = [
+                item.get("position") if isinstance(item, dict) else None for item in items
+            ]
+            self.check(
+                positions == list(range(1, len(items) + 1)),
+                f"{rel}: breadcrumb positions are contiguous",
+                f"found {positions}",
+            )
+
+            for position, item in enumerate(items, start=1):
+                is_list_item = isinstance(item, dict) and item.get("@type") == "ListItem"
+                self.check(is_list_item, f"{rel}: breadcrumb {position} is a ListItem")
+                if not isinstance(item, dict):
+                    continue
+                self.check(
+                    isinstance(item.get("name"), str) and bool(item.get("name")),
+                    f"{rel}: breadcrumb {position} has a name",
+                )
+                url = item.get("item")
+                valid_url = isinstance(url, str) and url.startswith("https://")
+                self.check(valid_url, f"{rel}: breadcrumb {position} has an absolute item URL")
+                if valid_url:
+                    self.check(
+                        self._breadcrumb_target_exists(url),
+                        f"{rel}: breadcrumb {position} resolves inside the built site",
+                        str(url),
+                    )
+
+        datasets = [node for node in nodes if node.get("@type") == "Dataset"]
+        for dataset in datasets:
+            creators = dataset.get("creator")
+            if not isinstance(creators, list):
+                creators = [creators]
+            typed_creators = bool(creators) and all(
+                isinstance(creator, dict)
+                and creator.get("@type") in {"Person", "Organization"}
+                for creator in creators
+            )
+            self.check(
+                typed_creators,
+                f"{rel}: Dataset.creator is typed Person/Organization",
+            )
+
+            distributions = dataset.get("distribution")
+            if not isinstance(distributions, list):
+                distributions = [distributions]
+            valid_distributions = bool(distributions) and all(
+                isinstance(distribution, dict)
+                and bool(distribution.get("contentUrl"))
+                and bool(distribution.get("encodingFormat"))
+                for distribution in distributions
+            )
+            self.check(
+                valid_distributions,
+                f"{rel}: Dataset distributions declare URL and encodingFormat",
+            )
+
+    def check_sitewide_base_urls(self) -> None:
+        pages = sorted(self.site.rglob("index.html"))
+        self.check(bool(pages), "slash-safe URL audit found built pages")
+        expected_refs = (
+            ("llms.txt", "llms.txt alternate uses slash-safe base"),
+            ("assets/social-preview.png", "Twitter image uses slash-safe base"),
+            ("about/changelog/", "announcement link uses slash-safe base"),
+        )
+        for path in pages:
+            rel = path.relative_to(self.site).as_posix()
+            html = path.read_text(encoding="utf-8")
+            for suffix, label in expected_refs:
+                expected = self.base_url + suffix
+                self.check(expected in html, f"{rel}: {label}", expected)
+
+    def check_sitewide_structured_data(self) -> None:
+        pages = sorted(self.site.rglob("index.html"))
+        self.check(bool(pages), "structured-data audit found built pages")
+        for path in pages:
+            rel = path.relative_to(self.site).as_posix()
+            self.check_structured_data(rel, path.read_text(encoding="utf-8"))
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site-dir", type=Path, default=ROOT / "site")
+    parser.add_argument(
+        "--base-url",
+        default="https://mskazemi.com/aobench/",
+        help="Expected public base URL for this build; normalized to one trailing slash.",
+    )
     args = parser.parse_args()
 
     if not args.site_dir.is_dir():
@@ -189,12 +347,15 @@ def main() -> int:
         )
         return 1
 
-    checker = Checker(args.site_dir)
+    checker = Checker(args.site_dir, args.base_url)
     checker.check_robots()
     checker.check_sitemap()
     checker.check_llms_txt()
+    checker.check_template_leaks()
     for page in KEY_PAGES:
         checker.check_page(page)
+    checker.check_sitewide_base_urls()
+    checker.check_sitewide_structured_data()
 
     if checker.failures:
         print(f"SEO check FAILED — {len(checker.failures)} problem(s):\n", file=sys.stderr)
