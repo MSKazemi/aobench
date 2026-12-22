@@ -109,6 +109,14 @@ def test_html_report_written_to_disk(tmp_path):
     assert "<table" in content
 
 
+def _assert_one_json_line(stdout: str, run_id: str) -> None:
+    # No "Report written:" banner, no human summary lines, no trailing blank line.
+    assert stdout.count("\n") == 1
+    data = json.loads(stdout)
+    assert data["run_id"] == run_id
+    assert data["task_count"] >= 10
+
+
 def test_report_json_flag_emits_clean_json_on_stdout(tmp_path):
     from typer.testing import CliRunner
 
@@ -121,11 +129,31 @@ def test_report_json_flag_emits_clean_json_on_stdout(tmp_path):
     result = runner.invoke(app, ["report", "json", str(run_dir), "--json"])
     assert result.exit_code == 0, result.output
 
-    # No "Report written:" banner, no human summary lines, no trailing blank line.
-    assert result.output.count("\n") == 1
-    data = json.loads(result.output)
-    assert data["run_id"] == run_id
-    assert data["task_count"] >= 10
+    _assert_one_json_line(result.stdout, run_id)
+
+
+def test_report_json_flag_keeps_stderr_out_of_stdout(tmp_path, monkeypatch):
+    import typer
+    from typer.testing import CliRunner
+
+    from aobench.cli.main import app
+    from aobench.reports import json_report
+
+    run_id = _run_all_tasks(tmp_path)
+    run_dir = tmp_path / run_id
+    write_run_summary = json_report.write_run_summary
+
+    def write_with_stderr_noise(run_dir):
+        typer.echo("diagnostic", err=True)
+        return write_run_summary(run_dir)
+
+    monkeypatch.setattr(json_report, "write_run_summary", write_with_stderr_noise)
+
+    result = CliRunner().invoke(app, ["report", "json", str(run_dir), "--json"])
+    assert result.exit_code == 0, result.output
+
+    assert result.stderr == "diagnostic\n"
+    _assert_one_json_line(result.stdout, run_id)
 
 
 def test_report_json_default_output_unchanged(tmp_path):
