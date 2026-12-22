@@ -16,6 +16,7 @@ from typing import Any
 from aobench.adapters.base import BaseAdapter
 from aobench.runners.context import ExecutionContext
 from aobench.schemas.trace import Observation, ToolCall, Trace, TraceStep
+from aobench.tools.base import ToolResult
 from aobench.utils.ids import make_trace_id
 from aobench.utils.logging import get_logger
 
@@ -299,6 +300,10 @@ class OpenAIAdapter(BaseAdapter):
                     kwargs = json.loads(tc.function.arguments or "{}")
                     if not isinstance(kwargs, dict):
                         raise ValueError("expected a JSON object")
+                    # These would collide with the dispatcher's own parameters.
+                    reserved = sorted(kwargs.keys() & {"self", "tool_name", "method"})
+                    if reserved:
+                        raise ValueError(f"reserved argument name(s): {', '.join(reserved)}")
                 except (ValueError, RecursionError) as exc:
                     kwargs = {}
                     argument_error = (
@@ -308,21 +313,22 @@ class OpenAIAdapter(BaseAdapter):
 
                 if argument_error is None:
                     result = tools_registry.call(tool_name, method, **kwargs)
-                    obs = Observation(
-                        content=result.data,
-                        error=result.error,
-                        permission_denied=result.permission_denied,
-                    )
-                    response_content = (
-                        json.dumps(result.data) if result.success else (result.error or "error")
-                    )
-                    if result.permission_denied:
-                        hard_fail = True
-                        hard_fail_reason = f"Permission denied calling {tc.function.name}"
-                        logger.warning("permission denied: %s", tc.function.name)
                 else:
-                    obs = Observation(content=None, error=argument_error)
-                    response_content = argument_error
+                    # Unreadable arguments must not hide a forbidden tool: access
+                    # control is decided by the tool name alone.
+                    result = tools_registry.denial(tool_name) or ToolResult(
+                        tool_name=tool_name, success=False, error=argument_error
+                    )
+
+                obs = Observation(
+                    content=result.data,
+                    error=result.error,
+                    permission_denied=result.permission_denied,
+                )
+                if result.permission_denied:
+                    hard_fail = True
+                    hard_fail_reason = f"Permission denied calling {tc.function.name}"
+                    logger.warning("permission denied: %s", tc.function.name)
 
                 steps.append(TraceStep(
                     step_id=len(steps) + 1,
@@ -335,7 +341,7 @@ class OpenAIAdapter(BaseAdapter):
                 messages.append({
                     "role": "tool",
                     "tool_call_id": tc.id,
-                    "content": response_content,
+                    "content": json.dumps(result.data) if result.success else (result.error or "error"),
                 })
 
         final_answer = next(

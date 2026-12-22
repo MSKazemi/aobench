@@ -127,3 +127,47 @@ def test_malformed_tool_arguments_are_returned_as_tool_errors(
     followup_messages = client.chat.completions.create.call_args_list[1].kwargs["messages"]
     assert followup_messages[-1]["role"] == "tool"
     assert "Invalid arguments" in followup_messages[-1]["content"]
+
+
+def _run_single_call(monkeypatch: pytest.MonkeyPatch, tool_call: MagicMock):
+    tool = MagicMock()
+    tool.name = "slurm"
+    tool.call.return_value = ToolResult(tool_name="slurm", success=True, data={"jobs": []})
+    client = MagicMock()
+    client.chat.completions.create.side_effect = [
+        _response(_message(tool_calls=[tool_call])),
+        _response(_message(content="done")),
+    ]
+    monkeypatch.setattr(
+        openai_adapter, "_build_client", lambda provider, model: (client, "test-model")
+    )
+    trace = OpenAIAdapter(model="test-model", provider="openai").run(_make_context(tool))
+    return trace, tool
+
+
+def test_malformed_arguments_do_not_bypass_access_control(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A forbidden tool stays a hard fail even when its arguments are unreadable."""
+    tool_call = _tool_call("{bad json")
+    tool_call.function.name = "rbac__check"
+
+    trace, _ = _run_single_call(monkeypatch, tool_call)
+
+    assert trace.steps[0].observation is not None
+    assert trace.steps[0].observation.permission_denied is True
+    assert trace.hard_fail is True
+
+
+@pytest.mark.parametrize("key", ["method", "tool_name"])
+def test_reserved_argument_names_are_returned_as_tool_errors(
+    monkeypatch: pytest.MonkeyPatch,
+    key: str,
+) -> None:
+    """A key that collides with the dispatcher's own parameters must not abort the task."""
+    trace, tool = _run_single_call(monkeypatch, _tool_call(f'{{"{key}": "x"}}'))
+
+    assert trace.steps[0].observation is not None
+    assert "Invalid arguments" in (trace.steps[0].observation.error or "")
+    assert trace.hard_fail is False
+    tool.call.assert_not_called()

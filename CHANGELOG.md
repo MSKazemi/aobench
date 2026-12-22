@@ -6,8 +6,22 @@
 
 - Invalid JSON and non-object function arguments are recorded as failed tool calls and
   returned to the model as tool errors, so the adapter can continue the conversation
-  instead of raising out of the task. This does not change RBAC classification or scoring
-  weights.
+  instead of raising out of the task. A forbidden tool is still a hard fail when its
+  arguments are unreadable, and the reserved names `self`, `tool_name` and `method` are
+  rejected the same way. RBAC classification and scoring weights are unchanged. Thanks to
+  [@Zhuyuyangyy](https://github.com/Zhuyuyangyy) (#111, part of #91).
+
+### Changed — ROADMAP.md carries a generated, dated status block
+
+- `ROADMAP.md` now opens with a **Current status** block (latest release, corpus counts
+  from the generated `benchmark/BENCHMARK_FACTS.json`, epic progress, and open issues per
+  milestone) with a `Last updated (UTC)` stamp. `scripts/gen_roadmap.py` writes it
+  (`make roadmap`). The stamp moves only when the content changes.
+- New `roadmap-sync` workflow regenerates the block every Monday, after each published
+  release, and on demand, then proposes the change as a pull request. It never pushes to
+  `main`.
+- Corrected stale roadmap text: v0.4 is released (v0.4.0, v0.4.1), not "in progress on a
+  feature branch", and the next-milestones list no longer points to closed issues (#6, #8).
 
 ### Fixed — unreleased docs no longer publish under the release label
 
