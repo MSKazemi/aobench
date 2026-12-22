@@ -37,8 +37,9 @@ the linked issue so anyone can re-derive it.
 | Model | Score | Runs | Version | Split | Adapter | Hard fails | Cost/run | Submitted by |
 |---|---:|---:|---|---|---|---:|---:|---|
 | `claude-sonnet-4-6` | **0.622** | 3 | 0.4.1 | `dev` (67 tasks) | `anthropic` | 2 <sup>†</sup> | ~$2.06 | [@hari760](https://github.com/hari760) ([#60](https://github.com/MSKazemi/aobench/issues/60)) |
+| `qwen3.5:9b` (Ollama, Q4_K_M) | **0.561** | 3 | 0.4.1 @ `60f5a29` | `dev` (69 tasks) | `openai` | 3–6 <sup>‡</sup> | $0 (local) | [@nikhil-kunapareddy](https://github.com/nikhil-kunapareddy) ([#89](https://github.com/MSKazemi/aobench/issues/89)) |
 
-Scoring profile is per task: 42 × `alpha1_grounding`, 25 × `default_hpc_v01`. The three
+**`claude-sonnet-4-6`.** Scoring profile is per task: 42 × `alpha1_grounding`, 25 × `default_hpc_v01`. The three
 runs scored 0.6132 / 0.6192 / 0.6335 — a spread of 0.020, which is what a well-behaved
 result looks like. Per-dimension means across the three runs:
 
@@ -85,6 +86,20 @@ task N times.
     including a bad result, which is often the more informative kind. The first community
     submission found five defects in this project on its way to a score, which is the
     better argument for sending one than any number it produced.
+
+**`qwen3.5:9b`.** Scoring profile is per task: 43 × `alpha1_grounding`, 26 ×
+`default_hpc_v01`. The three runs scored 0.5604 / 0.5742 / 0.5476. No temperature, top_p or
+seed was sent; through Ollama 0.30.10 that means temperature 1.0 and top_p 1.0. Per-dimension
+means: outcome 0.375, tool_use 0.822, grounding 0.405, governance 0.874, efficiency 0.817.
+Model digest, hardware and two discarded incomplete attempts are recorded in
+[#89](https://github.com/MSKazemi/aobench/issues/89).
+
+!!! warning "‡ Most of these hard fails are not role violations by the model"
+    There were 14 hard fails over the three runs. 6 come from the two unpassable tasks in
+    [#63](https://github.com/MSKazemi/aobench/issues/63). The other 8 come from calls to tool
+    names that do not exist, which the benchmark currently scores as access violations
+    ([#91](https://github.com/MSKazemi/aobench/issues/91)). The score is published as the
+    benchmark produced it.
 
 ## Submitting a result
 
