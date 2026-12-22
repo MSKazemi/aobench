@@ -243,6 +243,18 @@ Added when a first PR merges, newest last.
   ([PR #111](https://github.com/MSKazemi/aobench/pull/111)). The model now gets a tool error
   it can recover from, including for deeply nested JSON, with offline regression tests.
 
+- **Ammari Majd** ([@AmeriMajd](https://github.com/AmeriMajd)) — rewrote `SECURITY.md` to
+  match what AOBench actually ships
+  ([PR #116](https://github.com/MSKazemi/aobench/pull/116),
+  [issue #113](https://github.com/MSKazemi/aobench/issues/113)): the REST and MCP servers and
+  their authentication, supported versions, and a private reporting channel in place of
+  public issues.
+
+- **Siva dheeraj** ([@Sivadheeraj5356](https://github.com/Sivadheeraj5356)) — pinned seeded
+  reset determinism and episode isolation in `AOBenchEnv` with offline tests
+  ([PR #117](https://github.com/MSKazemi/aobench/pull/117)), checked that they fail when the
+  behaviour breaks, and stated plainly what they do not claim.
+
 ## Reported and tested
 
 Not every contribution is a commit. The people below ran AOBench somewhere the maintainer
