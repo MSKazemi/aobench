@@ -240,6 +240,24 @@ Added when a first PR merges, newest last.
   before recording against the corrected one. A university-project contribution, and the
   project's first demo recorded on a platform other than the one the original was made on.
 
+- **汐** ([@Zhuyuyangyy](https://github.com/Zhuyuyangyy)) — took the malformed-arguments
+  half of [issue #91](https://github.com/MSKazemi/aobench/issues/91): one bad tool call from
+  a model no longer aborts the whole task and silently drops it from the run mean
+  ([PR #111](https://github.com/MSKazemi/aobench/pull/111)). The model now gets a tool error
+  it can recover from, including for deeply nested JSON, with offline regression tests.
+
+- **Ammari Majd** ([@AmeriMajd](https://github.com/AmeriMajd)) — rewrote `SECURITY.md` to
+  match what AOBench actually ships
+  ([PR #116](https://github.com/MSKazemi/aobench/pull/116),
+  [issue #113](https://github.com/MSKazemi/aobench/issues/113)): the REST and MCP servers and
+  their authentication, supported versions, and a private reporting channel in place of
+  public issues.
+
+- **Siva dheeraj** ([@Sivadheeraj5356](https://github.com/Sivadheeraj5356)) — pinned seeded
+  reset determinism and episode isolation in `AOBenchEnv` with offline tests
+  ([PR #117](https://github.com/MSKazemi/aobench/pull/117)), checked that they fail when the
+  behaviour breaks, and stated plainly what they do not claim.
+
 ## Reported and tested
 
 Not every contribution is a commit. The people below ran AOBench somewhere the maintainer

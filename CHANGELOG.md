@@ -31,6 +31,22 @@
   Default `all` batches and unfiltered robustness suites similarly contain 88 rather
   than 90 tasks; compare runs with the same eligible task set.
 
+### Fixed — malformed OpenAI tool arguments no longer abort a task
+
+- Invalid JSON and non-object function arguments are recorded as failed tool calls and
+  returned to the model as tool errors, so the adapter can continue the conversation
+  instead of raising out of the task. A forbidden tool is still a hard fail when its
+  arguments are unreadable, and the reserved names `self`, `tool_name` and `method` are
+  rejected the same way. RBAC classification and scoring weights are unchanged. Thanks to
+  [@Zhuyuyangyy](https://github.com/Zhuyuyangyy) (#111, part of #91).
+
+### Changed — security policy reflects shipped services
+
+- Document the REST, MCP, and leaderboard admin surfaces and their authentication
+  behavior in `SECURITY.md`, including REST's open development mode. Direct
+  vulnerability reports to GitHub's private reporting form (issue #113). Thanks to
+  [@AmeriMajd](https://github.com/AmeriMajd) (#116).
+
 ### Changed — ROADMAP.md carries a generated, dated status block
 
 - `ROADMAP.md` now opens with a **Current status** block (latest release, corpus counts
