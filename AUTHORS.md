@@ -224,7 +224,10 @@ Added when a first PR merges, newest last.
   an asserted (rather than reported) causality claim, and a forbidden facility call all
   score as they should. Addressed review feedback by adding the researcher-permitted
   `telemetry` tool the task was missing and reconciling four documented task-count
-  surfaces that had drifted out of sync in the same PR.
+  surfaces that had drifted out of sync in the same PR. Came back to report that two
+  PERF tasks had no snapshot measurements behind their gold answers, and made the runner
+  refuse blocked tasks across every entry point
+  ([PR #88](https://github.com/MSKazemi/aobench/pull/88)).
 
 - **[@BillP313](https://github.com/BillP313)** — took
   [issue #9](https://github.com/MSKazemi/aobench/issues/9) and recorded
