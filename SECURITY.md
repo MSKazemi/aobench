@@ -24,9 +24,15 @@ real clusters, schedulers, or infrastructure.
   with a JWT verifier for an HTTP transport using `AOBENCH_MCP_JWKS_URI`,
   `AOBENCH_MCP_ISSUER`, and `AOBENCH_MCP_AUDIENCE`; this is separate from REST API-key
   authentication.
-- **Leaderboard admin endpoint:** `POST /admin/rebuild` uses HTTP Basic authentication
-  with username `admin` and the password in `LEADERBOARD_ADMIN_PASSWORD`. If the
-  password is unset or empty, the endpoint rejects all requests.
+- **Leaderboard API:** `aobench.leaderboard.api` is an optional FastAPI app that you run
+  yourself with `uvicorn`. Its `/admin/` routes (`rebuild`, `verify`, `supersede`) use HTTP
+  Basic authentication with username `admin` and the password in
+  `LEADERBOARD_ADMIN_PASSWORD`; if the password is unset or empty, they reject every
+  request. The other routes, including `POST /submit` and `POST /submissions`, require no
+  authentication.
+
+These servers are intended for local or trusted use. Do not expose them to untrusted
+networks.
 
 ## Report a vulnerability
 

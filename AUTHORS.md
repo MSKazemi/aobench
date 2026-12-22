@@ -237,6 +237,13 @@ Added when a first PR merges, newest last.
   before recording against the corrected one. A university-project contribution, and the
   project's first demo recorded on a platform other than the one the original was made on.
 
+- **Ammari Majd** ([@AmeriMajd](https://github.com/AmeriMajd)) — rewrote `SECURITY.md` to
+  match what AOBench actually ships
+  ([PR #116](https://github.com/MSKazemi/aobench/pull/116),
+  [issue #113](https://github.com/MSKazemi/aobench/issues/113)): the REST and MCP servers and
+  their authentication, supported versions, and a private reporting channel in place of
+  public issues.
+
 ## Reported and tested
 
 Not every contribution is a commit. The people below ran AOBench somewhere the maintainer

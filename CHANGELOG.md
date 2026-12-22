@@ -6,7 +6,8 @@
 
 - Document the REST, MCP, and leaderboard admin surfaces and their authentication
   behavior in `SECURITY.md`, including REST's open development mode. Direct
-  vulnerability reports to GitHub's private reporting form (issue #113).
+  vulnerability reports to GitHub's private reporting form (issue #113). Thanks to
+  [@AmeriMajd](https://github.com/AmeriMajd) (#116).
 
 ### Changed — ROADMAP.md carries a generated, dated status block
 
