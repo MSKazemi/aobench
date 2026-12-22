@@ -229,7 +229,7 @@ they worked on; the line underneath says it in words.
 | [@BillP313](https://github.com/BillP313) | `docs/assets/demo-windows.gif` — the same run-task-then-clear-run demo as the README's original, recorded from a Windows PowerShell prompt with ScreenToGif after reporting that `vhs` produces no output on Windows | [#87](https://github.com/MSKazemi/aobench/pull/87) |
 | [@yangziao56](https://github.com/yangziao56) | The runner now refuses blocked tasks through every entry point, so a task whose gold answer the snapshot cannot support is no longer run and scored | [#88](https://github.com/MSKazemi/aobench/pull/88) |
 | [@Sivadheeraj5356](https://github.com/Sivadheeraj5356) | Offline tests that pin seeded reset determinism and isolation between `AOBenchEnv` episodes | [#117](https://github.com/MSKazemi/aobench/pull/117) |
-| [@AmeriMajd](https://github.com/AmeriMajd) | `SECURITY.md` rewritten to describe the shipped servers and a private reporting channel | [#116](https://github.com/MSKazemi/aobench/pull/116) |
+| [@AmeriMajd](https://github.com/AmeriMajd) | `SECURITY.md` rewritten to describe the shipped servers and a private reporting channel; corpus counts corrected across the docs, with a check so they stay current | [#116](https://github.com/MSKazemi/aobench/pull/116), [#118](https://github.com/MSKazemi/aobench/pull/118) |
 | [@Zhuyuyangyy](https://github.com/Zhuyuyangyy) | Malformed OpenAI tool arguments come back to the model as a tool error instead of dropping the task from the run | [#111](https://github.com/MSKazemi/aobench/pull/111) |
 
 This is a young project and that is a short list. It is worth reading anyway, because one

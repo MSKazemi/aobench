@@ -251,7 +251,8 @@ Added when a first PR merges, newest last.
   ([PR #116](https://github.com/MSKazemi/aobench/pull/116),
   [issue #113](https://github.com/MSKazemi/aobench/issues/113)): the REST and MCP servers and
   their authentication, supported versions, and a private reporting channel in place of
-  public issues.
+  public issues. Also corrected the corpus counts across the docs and taught `check_facts.py`
+  to catch stale ones ([PR #118](https://github.com/MSKazemi/aobench/pull/118)).
 
 - **Siva dheeraj** ([@Sivadheeraj5356](https://github.com/Sivadheeraj5356)) — pinned seeded
   reset determinism and episode isolation in `AOBenchEnv` with offline tests

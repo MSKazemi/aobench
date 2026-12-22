@@ -9,6 +9,7 @@
   corpus counts in these pages, including the `aobench list tasks` example
   (#114). The same correction and check cover the datasheet, press kit,
   quickstart, glossary and other pages that still showed older counts.
+  Thanks to [@AmeriMajd](https://github.com/AmeriMajd) (#118).
 
 ### Fixed — prevent new runs of blocked tasks and quarantine two unsupported PERF tasks
 
