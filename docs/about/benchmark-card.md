@@ -8,11 +8,13 @@ keywords:
   - responsible evaluation
 ---
 
-# Benchmark card — AOBench v0.4.1
+# Benchmark card — AOBench
 
 In the spirit of **Mitchell et al., "Model Cards for Model Reporting"** (FAT* 2019),
 applied to a benchmark rather than a model. Companion documents: the
 [datasheet](datasheet.md) (provenance) and [limitations](limitations.md) (validity).
+
+This card describes the corpus on `main`.
 
 ---
 
@@ -21,7 +23,7 @@ applied to a benchmark rather than a model. Companion documents: the
 | | |
 |---|---|
 | **Name** | AOBench (Agent Operations Benchmark) |
-| **Version** | 0.4.1 |
+| **Package version** | 0.4.1 |
 | **Type** | Agent evaluation benchmark + framework |
 | **Domain** | High-Performance Computing operations |
 | **Licence** | Apache-2.0 (code and corpus) |
@@ -55,9 +57,10 @@ An RBAC violation is a **hard fail**: the task scores zero regardless of the res
 
 - **Environment:** deterministic frozen snapshot bundles with mock HPC tools. No live
   system is contacted; nothing executes.
-- **Corpus:** 88 tasks across 10 QCATs × 5 roles; 29 environments, 6 of them built from
+- **Corpus:** 90 tasks across 10 QCATs × 5 roles; 29 environments, 6 of them built from
   real Marconi100 ExaData.
-- **Splits:** 67 dev (open), 21 test (locked behind `AOBENCH_UNLOCK_TEST=1`).
+- **Splits:** 69 dev (open), 21 test (locked behind `AOBENCH_UNLOCK_TEST=1`).
+  Batch runs skip tasks marked as blocked.
 - **Scoring paths:** deterministic (exact / numeric / set matching, with cascading
   failure propagation) and rubric (LLM judge). Deterministic tasks are exactly
   reproducible.

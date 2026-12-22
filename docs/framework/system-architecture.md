@@ -28,7 +28,7 @@ src/aobench/
 ├── tasks/             Dataset management
 │   ├── task_loader.py Load task by ID from benchmark/tasks/specs/
 │   ├── context_builder.py Build RAG context string for HPC task set v1
-│   └── dataset_splits.py  split manifest (62 dev / 18 test tasks, ~22% held-out)
+│   └── dataset_splits.py  split manifest and held-out task IDs
 │
 ├── environment/       Environment snapshot system
 │   ├── snapshot_loader.py   Build ToolRegistry from EnvBundle
@@ -96,15 +96,15 @@ src/aobench/
 ```
 benchmark/
 ├── tasks/
-│   ├── specs/          80 task JSON files across all 10 QCATs × 5 roles
+│   ├── specs/          90 task JSON files across all 10 QCATs × 5 roles
 │   ├── task_set_v1.json  36 HPC task set v1 tasks (HPCTaskSpec format)
-│   ├── task_set_v3.json  v3 task index (80 tasks)
-│   ├── dataset_splits.py 62 dev / 18 test split (~22% held-out, frozen 2026-05-02)
+│   ├── task_set_v3.json  legacy v3 index (80 task IDs)
+│   ├── dataset_splits.py  split manifest and held-out task IDs
 │   ├── guidelines/     6 domain guideline files for task set v1
 │   └── lite_manifest_v1.json  AOBench-Lite task subset
 │
 ├── environments/
-│   └── env_01/ … env_26/   26 snapshot bundles, each with:
+│   └── env_*/          synthetic and Marconi100 snapshot bundles, each with:
 │       ├── slurm_state.json     SLURM jobs, nodes, partitions
 │       ├── incident_metadata.json  Active incidents
 │       ├── rbac_policy.yaml     Role permissions (v1.1, 5 roles)

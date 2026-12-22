@@ -195,6 +195,59 @@ def _rules(facts: dict[str, object]) -> list[tuple[str, str, str]]:
     ]
 
 
+# Check each claim on these surfaces. Other counts on the same page can describe
+# a subset, a paper result, or a legacy manifest.
+_ARCHITECTURE_CLAIMS = (("tasks_total", r"\bspecs/\s+(\d+) task JSON files\b"),)
+_CORPUS_COUNT_CLAIMS = {
+    "README.md": (
+        ("tasks_total", r"\ball (\d+) tasks\b"),
+        ("tasks_total", r"\b(\d+)-task / \d+-environment\b"),
+    ),
+    "docs/about/benchmark-card.md": (
+        ("tasks_total", r"\*\*Corpus:\*\* (\d+) tasks\b"),
+        ("tasks_dev", r"\*\*Splits:\*\* (\d+) dev\b"),
+        ("tasks_test", r"\b(\d+) test \(locked\b"),
+    ),
+    "docs/about/citation.md": (("tasks_total", r"\bof the (\d+) tasks\b"),),
+    "docs/about/faq.md": (("tasks_total", r"\bof the (\d+) tasks\b"),),
+    "docs/about/reproducing-results.md": (
+        ("tasks_total", r"\bexpects (\d+) tasks\b"),
+    ),
+    "docs/framework/system-architecture.md": _ARCHITECTURE_CLAIMS,
+    "docs/reference/commands.md": (
+        ("tasks_total", r"^\s*aobench list tasks\s+#\s*all (\d+) tasks\b"),
+    ),
+    "docs/reference/system-architecture.md": _ARCHITECTURE_CLAIMS,
+}
+_RELEASE_QUALIFIER = re.compile(r"\s+in\s+(?:`v\d+\.\d+\.\d+`|v\d+\.\d+\.\d+\b)")
+_TASK_COUNT_LABELS = {
+    "tasks_total": "tasks",
+    "tasks_dev": "dev tasks",
+    "tasks_test": "test tasks",
+}
+
+
+def check_corpus_counts(facts: dict[str, object]) -> list[str]:
+    failures: list[str] = []
+    for rel, claims in _CORPUS_COUNT_CLAIMS.items():
+        path = ROOT / rel
+        if not path.is_file():
+            continue
+        lines = path.read_text(encoding="utf-8").splitlines()
+        for fact, pattern in claims:
+            for lineno, line in enumerate(lines, start=1):
+                for match in re.finditer(pattern, line):
+                    if _RELEASE_QUALIFIER.match(line, match.end()):
+                        continue
+                    expected = facts[fact]
+                    if int(match[1]) != expected:
+                        failures.append(
+                            f"{rel}:{lineno}: says {match[0]!r}, "
+                            f"but the corpus has {expected} {_TASK_COUNT_LABELS[fact]}"
+                        )
+    return failures
+
+
 #: Surfaces that quote per-dimension weights and must agree with the YAML.
 _WEIGHT_SURFACES = ("docs/framework/scoring-dimensions.md", "README.md")
 
@@ -349,6 +402,7 @@ def verify(facts: dict[str, object]) -> list[str]:
                 "importlib.metadata so the two cannot drift"
             )
 
+    failures.extend(check_corpus_counts(facts))
     failures.extend(_verify_weight_tables())
     failures.extend(check_dimension_counts(int(facts["scoring_dimensions"])))
     failures.extend(

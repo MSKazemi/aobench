@@ -120,7 +120,7 @@ AOBench/
 ├── benchmark/              # Static benchmark data (versioned in git)
 │   ├── tasks/specs/        # 90 JSON task specs (82 synthetic + 8 M100 ExaData)
 │   ├── tasks/task_set_v1.json   # 36 HPC v1 tasks (Souza 2025 schema)
-│   ├── tasks/task_set_v3.json   # v3 task index (88 tasks)
+│   ├── tasks/task_set_v3.json   # legacy v3 index (80 task IDs)
 │   ├── tasks/dataset_splits.py  # 69 dev / 21 test (synthetic core: 61 dev / 21 test)
 │   ├── tasks/lite_manifest_v1.json  # AOBench-Lite curated subset
 │   ├── environments/           # 29 snapshot bundles (23 synthetic + 6 M100)
@@ -290,7 +290,7 @@ Reliability, Cost, and Latency into a single comparable score per model.
   the task.
 - **Reproduce and publish results.** Evaluate against deterministic snapshot
   bundles so runs are portable and safe to publish without live-cluster access.
-- **Author new tasks and environments.** Extend the 89-task / 29-environment
+- **Author new tasks and environments.** Extend the 90-task / 29-environment
   corpus using the versioned JSON specs and snapshot format.
 
 ## Comparison and alternatives

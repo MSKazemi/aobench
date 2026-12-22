@@ -75,8 +75,8 @@ offline. You need a key only when you evaluate a hosted model through the `opena
 
 ### How long does a full run take?
 
-The 67-task dev split against a hosted model is dominated by provider latency, not by
-AOBench: expect tens of minutes and a few dollars for a mid-size model. The `direct_qa`
+For a full dev run against a hosted model, provider latency usually dominates.
+Expect tens of minutes and a few dollars for a mid-size model. The `direct_qa`
 baseline over the same split finishes in under a minute.
 
 ### Which models and agents can I evaluate?
@@ -174,7 +174,7 @@ anyone's permission.
 Twenty-three environments are synthetic, built to cover specific operational
 scenarios. Six are constructed from the public **Marconi100 ExaData** release —
 real Slurm records and real telemetry from CINECA's 980-node Tier-0 supercomputer.
-Eight of the 88 tasks target those grounded environments. Details in the
+Eight of the 90 tasks on `main` target those grounded environments. Details in the
 [datasheet](datasheet.md) and the [M100 guide](../guides/m100_environments.md).
 
 ### Is any of it personal or sensitive data?

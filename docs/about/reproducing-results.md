@@ -9,7 +9,7 @@ what AOBench pins, what it cannot pin, and how to re-run a published result.
 |---|---|---|
 | Environment snapshots | **Yes** | Frozen directory bundles with a recorded manifest. The same snapshot returns the same tool responses on every run |
 | Mock tools (SLURM, telemetry, docs, RBAC, facility) | **Yes** | They read from the snapshot; no network, no clock dependence |
-| Task specs and gold trajectories | **Yes** | Versioned JSON, changed only by a tagged release |
+| Task specs and gold trajectories | **Yes** | Versioned JSON pinned by the Git revision |
 | Deterministic scoring path | **Yes** | Exact / numeric / set matching over the trace |
 | **The model under test** | **No** | A hosted model is not a fixed artifact. Providers update weights and serving behaviour without notice, and sampling is stochastic |
 | **Rubric (LLM-judge) scoring path** | **Partially** | Pinned by judge model, prompt, and a content hash of the rubric — but inherits the model non-determinism above |
@@ -22,7 +22,7 @@ a single run should not be reported as a point estimate without qualification.
 
 Four things, and all four belong in any paper, table, or issue that reports a score:
 
-1. **Version tag** of AOBench — e.g. `v0.4.0`
+1. **Git revision** of AOBench — use the release tag (e.g. `v0.4.1`) or the commit SHA for a run on `main`
 2. **Scoring profile** — e.g. `default_hpc_v01`
 3. **Split** — `dev` or `test`
 4. **Adapter and model** — e.g. `openai:gpt-4o`, or `direct_qa` for the zero-tool baseline
@@ -35,13 +35,13 @@ result carries its own provenance.
 ```bash
 # 1. Check out the exact version the result came from
 git clone https://github.com/MSKazemi/aobench && cd aobench
-git checkout v0.4.0
+git checkout v0.4.1
 
 # 2. Install
 uv sync --all-extras
 
 # 3. Confirm the corpus loads intact before trusting anything downstream
-uv run aobench validate benchmark      # expects 88 tasks / 29 environments
+uv run aobench validate benchmark      # expects 88 tasks in v0.4.1 across 29 environments
 
 # 4. Re-run
 uv run aobench run all --adapter direct_qa --split dev
@@ -83,7 +83,7 @@ estimator over N repeats.
 
 In rough order of likelihood:
 
-1. **Different version.** Check `git describe --tags`. The corpus grew from 80 to 88 tasks and 26 to 29 environments; scores are not comparable across that boundary.
+1. **Different revision.** Check `git describe --tags` and `git rev-parse HEAD`. The `v0.4.1` tag shipped 88 tasks. Two more landed on `main` while the package still reported `0.4.1`. Compare scores from matching task sets.
 2. **Different scoring profile.** Dimension weights differ; the aggregate changes even though the per-dimension scores don't.
 3. **Different split.** Dev and test are different task sets.
 4. **The provider changed the model.** The most common cause for hosted models, and the hardest to detect. Pin an explicitly dated model identifier where the provider offers one.

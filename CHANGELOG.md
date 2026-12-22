@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Fixed — distinguish the current corpus from the v0.4.1 release
+
+- Corrected the documented task counts on `main` and labelled the v0.4.1
+  reproduction example with its release. The fact checker now flags stale
+  corpus counts in these pages, including the `aobench list tasks` example
+  (#114).
+
 ### Fixed — prevent new runs of blocked tasks and quarantine two unsupported PERF tasks
 
 - `PERF_FAC_001` (`ready` → `blocked`): its answer cannot be derived through the tools it
