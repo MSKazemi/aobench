@@ -144,7 +144,7 @@ allowed to touch it.
 
 Stated plainly, because you will find out anyway:
 
-- **Smaller.** 88 tasks against SWE-bench's thousands. Statistical power on any single
+- **Smaller.** 90 tasks against SWE-bench's thousands. Statistical power on any single
   slice is limited, and per-QCAT numbers should be read with that in mind.
 - **Mock tools, not live systems.** OSWorld and SWE-bench execute for real. AOBench's
   fidelity is only as good as its snapshots, and mock tools cannot surprise an agent

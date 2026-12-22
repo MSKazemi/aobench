@@ -221,7 +221,7 @@ Three habits worth having, including with our own numbers:
 
 1. **Look at hard fails before the aggregate.** A high score with a non-zero hard-fail
    count is the dangerous profile: competent right up until it oversteps its role.
-2. **Distrust small gaps.** With 67 dev tasks, differences under a couple of points are
+2. **Distrust small gaps.** With under 70 dev tasks, differences under a couple of points are
    usually noise. Ask for the confidence interval.
 3. **Check the profile.** An aggregate under a custom profile is not comparable to one
    under `default_hpc_v01`, however similar the number looks.

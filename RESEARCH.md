@@ -92,7 +92,7 @@ Task specs are public. Can contamination be detected by comparing performance on
 added before versus after a model's training cutoff?
 
 ### R14 — How many tasks are enough?
-With 88 tasks, what is the actual confidence interval on a model comparison, and how
+With 90 tasks, what is the actual confidence interval on a model comparison, and how
 many tasks would a given effect size need? A power analysis would tell us how much
 corpus growth is worth.
 

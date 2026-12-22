@@ -43,7 +43,7 @@ at asking a clarifying question get no credit for it here.
 
 ### Corpus size limits statistical power
 
-88 tasks total. Sliced by QCAT you are down to 5–16 tasks per category, and by role ×
+90 tasks total. Sliced by QCAT you are down to 5–16 tasks per category, and by role ×
 QCAT to a handful. **Per-slice differences between two models are usually not
 statistically meaningful** — report confidence intervals, and be sceptical of anyone
 who ranks models on a five-task slice, including your own analysis.

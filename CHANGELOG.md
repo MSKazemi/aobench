@@ -7,7 +7,8 @@
 - Corrected the documented task counts on `main` and labelled the v0.4.1
   reproduction example with its release. The fact checker now flags stale
   corpus counts in these pages, including the `aobench list tasks` example
-  (#114).
+  (#114). The same correction and check cover the datasheet, press kit,
+  quickstart, glossary and other pages that still showed older counts.
 
 ### Fixed — prevent new runs of blocked tasks and quarantine two unsupported PERF tasks
 

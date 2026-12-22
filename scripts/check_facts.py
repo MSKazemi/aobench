@@ -218,6 +218,24 @@ _CORPUS_COUNT_CLAIMS = {
         ("tasks_total", r"^\s*aobench list tasks\s+#\s*all (\d+) tasks\b"),
     ),
     "docs/reference/system-architecture.md": _ARCHITECTURE_CLAIMS,
+    "docs/about/datasheet.md": (
+        ("tasks_total", r"^\| Tasks \| (\d+) \|"),
+        ("tasks_dev", r"^\| Dev-split tasks \(open\) \| (\d+) \|"),
+    ),
+    "docs/about/press-kit.md": (
+        ("tasks_total", r"^\| Tasks \| (\d+) \("),
+        ("tasks_total", r"\bcontains (\d+) operational tasks\b"),
+        ("tasks_dev", r"^\| Splits \| (\d+) dev\b"),
+    ),
+    "docs/about/comparison.md": (("tasks_total", r"\b(\d+) tasks against\b"),),
+    "docs/about/limitations.md": (("tasks_total", r"^(\d+) tasks total\b"),),
+    "docs/getting-started/quickstart.md": (
+        ("tasks_total", r"\bPASS\s+(\d+) task specs load\b"),
+        ("tasks_total", r"\bTasks loaded:\s+(\d+)"),
+        ("tasks_dev", r"\bthe (\d+) open dev tasks\b"),
+    ),
+    "docs/reference/glossary.md": (("tasks_dev", r"`dev` \((\d+) tasks\b"),),
+    "docs/framework/taxonomy.md": (("tasks_total", r"\((\d+) tasks total\)"),),
 }
 _RELEASE_QUALIFIER = re.compile(r"\s+in\s+(?:`v\d+\.\d+\.\d+`|v\d+\.\d+\.\d+\b)")
 _TASK_COUNT_LABELS = {

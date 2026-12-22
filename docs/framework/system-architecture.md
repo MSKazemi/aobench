@@ -120,7 +120,7 @@ benchmark/
 
 **Delivered scope:**
 
-| Item | v0.1 baseline | v0.3 (current) |
+| Item | v0.1 baseline | v0.3 |
 |------|---------------|----------------|
 | Tasks | 66 (30 original + 36 HPC v1) | 71 (+ PERF/DATA/SEC/FAC/ARCH/AIOPS/DOCS tasks) |
 | Environments | 20 snapshot bundles (env_01–env_20) | 26 snapshot bundles (env_01–env_26) |
