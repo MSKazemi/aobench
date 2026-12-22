@@ -1,7 +1,7 @@
 # Environment Bundles — Overview
 
-AOBench ships **26 deterministic HPC environment snapshot bundles**
-under `benchmark/environments/env_01/` … `env_26/`, plus **six M100
+AOBench ships **23 synthetic HPC environment snapshot bundles**
+under `benchmark/environments/env_01/` … `env_23/`, plus **six M100
 ExaData-grounded bundles** (`env_m100_01` … `env_m100_06`, documented in
 their own section below). Each bundle freezes a realistic operational
 scenario — a job failure, a queue-congestion event, a cooling unit fault, a

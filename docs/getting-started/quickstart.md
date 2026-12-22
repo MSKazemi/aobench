@@ -1,6 +1,6 @@
 ---
 title: "AOBench quickstart — first HPC agent score in five minutes"
-description: "Install AOBench, validate the 88-task corpus, run your first HPC agent task against a deterministic snapshot, and read the scorecard. No cluster and no API key required."
+description: "Install AOBench, validate the 90-task corpus, run your first HPC agent task against a deterministic snapshot, and read the scorecard. No cluster and no API key required."
 keywords:
   - AOBench quickstart
   - run HPC agent benchmark
@@ -93,7 +93,7 @@ Required
   PASS  aobench package metadata readable (version 0.4.1)
   PASS  core dependencies importable
   PASS  Benchmark corpus found at /path/to/aobench/benchmark
-  PASS  88 task specs load
+  PASS  90 task specs load
   PASS  29 environment bundles present
   PASS  scoring_profiles.yaml present
 
@@ -120,7 +120,7 @@ aobench validate benchmark
 
 ```text
 Validating benchmark at /path/to/aobench/benchmark
-  Tasks loaded:        88
+  Tasks loaded:        90
   Environments loaded: 29
 Validation passed.
 ```
@@ -152,7 +152,7 @@ More views over the same corpus:
 ```bash
 aobench list roles                  # the 5 operator roles, with task counts
 aobench list tasks --qcat JOB       # every job-scheduling task
-aobench list tasks --split dev      # the 67 open dev tasks
+aobench list tasks --split dev      # the 69 open dev tasks
 aobench list envs --grounded        # the 6 real-Marconi100 environments
 aobench list profiles               # scoring weight profiles
 aobench list adapters               # what you can evaluate
@@ -237,7 +237,7 @@ aobench clear run data/runs/<run_id>
 **R**eliability, **C**ost, **L**atency — the single comparable number per model.
 
 !!! warning "The test split is locked on purpose"
-    `--split dev` gives you 67 tasks. The 21-task held-out `test` split requires
+    There are 69 dev tasks. A batch run with `--split dev` scores 67 of them, because two are marked blocked and skipped. The 21-task held-out `test` split requires
     `AOBENCH_UNLOCK_TEST=1`, so it cannot be trained against or leaked by accident.
     Report dev-split numbers unless you are producing a final published result, and
     always state which split you used — see [reproducing results](../about/reproducing-results.md).

@@ -45,7 +45,7 @@ funded nor collected that measurement campaign.
 **What do the instances represent?**
 Two linked artifact types:
 
-1. **Task specifications** (88 JSON documents) — an operational question, the operator
+1. **Task specifications** (90 JSON documents) — an operational question, the operator
    role asking it, the environment it is asked about, a gold trajectory of expected
    tool calls, gold evidence references, evaluation criteria, and RBAC metadata.
 2. **Environment snapshot bundles** (29 directories) — frozen state for a cluster at a
@@ -56,15 +56,15 @@ Two linked artifact types:
 
 | | Count |
 |---|---:|
-| Tasks | 88 |
-| — synthetic core | 80 |
+| Tasks | 90 |
+| — synthetic core | 82 |
 | — grounded in Marconi100 ExaData | 8 |
 | Environments | 29 |
 | — synthetic | 23 |
 | — grounded in Marconi100 ExaData | 6 |
 | Question categories (QCATs) | 10 |
 | Operator roles | 5 |
-| Dev-split tasks (open) | 67 |
+| Dev-split tasks (open) | 69 |
 | Test-split tasks (held out) | 21 |
 
 Per-task and per-environment detail: [task catalog](../reference/task-catalog.md),
@@ -103,7 +103,7 @@ Yes. Each task names its `environment_id`; each environment declares which roles
 categories it supports. Many tasks share an environment.
 
 **Are there recommended data splits?**
-Yes: 67 `dev` and 21 `test`. The test split is locked behind `AOBENCH_UNLOCK_TEST=1`
+Yes: 69 `dev` and 21 `test`. The test split is locked behind `AOBENCH_UNLOCK_TEST=1`
 specifically to make training or tuning on it a deliberate act.
 
 **Are there errors, noise, or redundancies?**

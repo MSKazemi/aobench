@@ -114,7 +114,7 @@ Discover what is in the corpus without reading JSON by hand. Every sub-command a
 `--json`; `list tasks` and `list envs` also accept `--ids-only` for shell pipelines.
 
 ```bash
-aobench list tasks                       # all 88 tasks
+aobench list tasks                       # all 90 tasks on main
 aobench list tasks --qcat JOB --role sysadmin
 aobench list tasks --split dev --ids-only
 aobench list tasks --grounded            # only real-Marconi100 tasks

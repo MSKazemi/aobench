@@ -55,7 +55,7 @@ with.
 
 ## Also cite the data, where it applies
 
-Six of the 29 environment snapshots and eight of the 88 tasks are grounded in the public
+On `main`, six of the 29 environment snapshots and eight of the 90 tasks are grounded in the public
 **Marconi100 ExaData** dataset. If your work depends on those, cite the dataset paper too —
 the environments are derived from it, not independent of it:
 

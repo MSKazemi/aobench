@@ -1,4 +1,4 @@
-"""Regression coverage for the documented test-count gate in ``check_facts.py``."""
+"""Regression coverage for documentation checks in ``check_facts.py``."""
 
 from __future__ import annotations
 
@@ -45,6 +45,38 @@ def test_documented_test_counts_allow_small_growth() -> None:
     )
 
     assert failures == []
+
+
+def test_corpus_counts_report_stale_claim_even_when_current_count_appears(
+    tmp_path: Path, monkeypatch
+) -> None:
+    check_facts = _import_script("check_facts")
+    commands = tmp_path / "docs/reference/commands.md"
+    commands.parent.mkdir(parents=True)
+    commands.write_text(
+        "aobench list tasks  # all 90 tasks\naobench list tasks  # all 88 tasks\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(check_facts, "ROOT", tmp_path)
+
+    assert check_facts.check_corpus_counts({"tasks_total": 90}) == [
+        "docs/reference/commands.md:2: says 'aobench list tasks  # all 88 tasks', "
+        "but the corpus has 90 tasks"
+    ]
+
+
+def test_corpus_counts_allow_release_qualified_claims(tmp_path: Path, monkeypatch) -> None:
+    check_facts = _import_script("check_facts")
+    commands = tmp_path / "docs/reference/commands.md"
+    commands.parent.mkdir(parents=True)
+    commands.write_text(
+        "aobench list tasks  # all 88 tasks in `v0.4.1`\n"
+        "# Full reliability run for the paper (all 30 tasks × 8 runs)\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(check_facts, "ROOT", tmp_path)
+
+    assert check_facts.check_corpus_counts({"tasks_total": 90}) == []
 
 
 def test_dimension_counts_catch_evaluation_qualifier(tmp_path, monkeypatch) -> None:

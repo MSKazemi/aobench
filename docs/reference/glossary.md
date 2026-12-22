@@ -39,7 +39,7 @@ metadata. The unit of reproducibility. See the
 authored. AOBench's six grounded bundles come from the public Marconi100 ExaData
 release.
 
-**Split** — `dev` (67 tasks, open) or `test` (21 tasks, locked behind
+**Split** — `dev` (69 tasks, open) or `test` (21 tasks, locked behind
 `AOBENCH_UNLOCK_TEST=1`). Report which one you used.
 
 **AOBench-Lite** — a curated subset for fast iteration, defined in
