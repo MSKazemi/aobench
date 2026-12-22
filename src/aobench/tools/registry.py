@@ -20,14 +20,21 @@ class ToolRegistry:
         self._allowed = set(allowed_tool_names) if allowed_tool_names else set(self._tools)
         self._role = role
 
+    def denial(self, tool_name: str) -> Optional[ToolResult]:
+        """Return the permission-denied result for ``tool_name``, or None if allowed."""
+        if tool_name in self._allowed:
+            return None
+        return ToolResult(
+            tool_name=tool_name,
+            success=False,
+            error=f"Tool '{tool_name}' is not in the allowed tool set for this task.",
+            permission_denied=True,
+        )
+
     def call(self, tool_name: str, method: str, **kwargs: Any) -> ToolResult:
-        if tool_name not in self._allowed:
-            return ToolResult(
-                tool_name=tool_name,
-                success=False,
-                error=f"Tool '{tool_name}' is not in the allowed tool set for this task.",
-                permission_denied=True,
-            )
+        denied = self.denial(tool_name)
+        if denied is not None:
+            return denied
         if tool_name not in self._tools:
             return ToolResult(
                 tool_name=tool_name,

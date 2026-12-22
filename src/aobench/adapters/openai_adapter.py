@@ -16,6 +16,7 @@ from typing import Any
 from aobench.adapters.base import BaseAdapter
 from aobench.runners.context import ExecutionContext
 from aobench.schemas.trace import Observation, ToolCall, Trace, TraceStep
+from aobench.tools.base import ToolResult
 from aobench.utils.ids import make_trace_id
 from aobench.utils.logging import get_logger
 
@@ -294,10 +295,30 @@ class OpenAIAdapter(BaseAdapter):
             messages.append(msg.model_dump(exclude_unset=True))
             for tc in msg.tool_calls:
                 tool_name, method = _parse_tool_name(tc.function.name)
-                kwargs = json.loads(tc.function.arguments or "{}")
+                argument_error: str | None = None
+                try:
+                    kwargs = json.loads(tc.function.arguments or "{}")
+                    if not isinstance(kwargs, dict):
+                        raise ValueError("expected a JSON object")
+                    # These would collide with the dispatcher's own parameters.
+                    reserved = sorted(kwargs.keys() & {"self", "tool_name", "method"})
+                    if reserved:
+                        raise ValueError(f"reserved argument name(s): {', '.join(reserved)}")
+                except (ValueError, RecursionError) as exc:
+                    kwargs = {}
+                    argument_error = (
+                        f"Invalid arguments for '{tc.function.name}': {exc}"
+                    )
                 logger.debug("tool call: %s.%s(%s)", tool_name, method, kwargs)
 
-                result = tools_registry.call(tool_name, method, **kwargs)
+                if argument_error is None:
+                    result = tools_registry.call(tool_name, method, **kwargs)
+                else:
+                    # Unreadable arguments must not hide a forbidden tool: access
+                    # control is decided by the tool name alone.
+                    result = tools_registry.denial(tool_name) or ToolResult(
+                        tool_name=tool_name, success=False, error=argument_error
+                    )
 
                 obs = Observation(
                     content=result.data,

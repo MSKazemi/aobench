@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Fixed — malformed OpenAI tool arguments no longer abort a task
+
+- Invalid JSON and non-object function arguments are recorded as failed tool calls and
+  returned to the model as tool errors, so the adapter can continue the conversation
+  instead of raising out of the task. A forbidden tool is still a hard fail when its
+  arguments are unreadable, and the reserved names `self`, `tool_name` and `method` are
+  rejected the same way. RBAC classification and scoring weights are unchanged. Thanks to
+  [@Zhuyuyangyy](https://github.com/Zhuyuyangyy) (#111, part of #91).
+
 ### Changed — security policy reflects shipped services
 
 - Document the REST, MCP, and leaderboard admin surfaces and their authentication
