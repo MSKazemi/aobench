@@ -214,6 +214,34 @@ def test_invalid_task_errors_stop_report_without_exposing_contents(tmp_path, sub
     assert not (tmp_path / "report.html").exists()
 
 
+@pytest.mark.parametrize("consumer", ["slices", "compare", "service"])
+def test_score_readers_do_not_depend_on_task_errors(tmp_path, consumer):
+    from typer.testing import CliRunner
+
+    from aobench.cli.main import app
+    from aobench.service import BenchmarkService
+
+    service = BenchmarkService(benchmark_root=BENCHMARK_ROOT, output_root=tmp_path)
+    run = service.submit_run("JOB_USR_001", "env_01", "direct_qa", split="dev")
+    run_dir = tmp_path / run.run_id
+
+    def read_scores():
+        if consumer == "service":
+            return service.get_report(run.run_id).payload
+        args = (
+            ["report", "slices", str(run_dir)]
+            if consumer == "slices"
+            else ["compare", "runs", str(run_dir), str(run_dir), "--json"]
+        )
+        result = CliRunner().invoke(app, args)
+        assert result.exit_code == 0, result.exception
+        return result.stdout
+
+    expected = read_scores()
+    (run_dir / "task_errors.json").write_text('{"private":', encoding="utf-8")
+    assert read_scores() == expected
+
+
 def test_run_dir_that_is_a_file_says_so(tmp_path):
     from typer.testing import CliRunner
 

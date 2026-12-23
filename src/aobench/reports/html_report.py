@@ -74,7 +74,7 @@ def _slice_table(table: dict[str, dict[str, Any]]) -> str:
 def build_html_report(run_dir: str | Path) -> str:
     """Return a self-contained HTML string summarising the run."""
     run_dir = Path(run_dir)
-    summary = build_run_summary(run_dir)
+    summary = build_run_summary(run_dir, include_task_errors=True)
     table = role_category_table(summary)
 
     run_id = summary["run_id"]

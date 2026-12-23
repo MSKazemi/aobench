@@ -236,7 +236,7 @@ def _generate_reports(run_dir: Path) -> None:
     typer.echo(f"  JSON report : {json_path}")
     html_path = write_html_report(str(run_dir))
     typer.echo(f"  HTML report : {html_path}")
-    summary = build_run_summary(str(run_dir))
+    summary = build_run_summary(str(run_dir), include_task_errors=True)
     table = role_category_table(summary)
     typer.echo(f"\nRole × Category scores  (run: {summary['run_id']})\n")
     typer.echo(format_table_text(table))
