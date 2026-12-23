@@ -191,6 +191,29 @@ def test_empty_run_has_an_actionable_error(tmp_path):
     assert "aobench run all --adapter direct_qa --split dev" in result.output
 
 
+@pytest.mark.parametrize("subcommand", ["json", "html"])
+@pytest.mark.parametrize(
+    "contents",
+    ['{"private":', '["private"]', '{"private": 42}'],
+    ids=["truncated", "not-an-object", "non-string-value"],
+)
+def test_invalid_task_errors_stop_report_without_exposing_contents(tmp_path, subcommand, contents):
+    from typer.testing import CliRunner
+
+    from aobench.cli.main import app
+
+    (tmp_path / "task_errors.json").write_text(contents, encoding="utf-8")
+    result = CliRunner().invoke(app, ["report", subcommand, str(tmp_path)])
+
+    assert result.exit_code == 2
+    assert "task_errors.json" in result.stderr
+    assert "JSON object" in result.stderr
+    assert "private" not in result.output
+    assert "Traceback" not in result.output
+    assert not (tmp_path / "run_summary.json").exists()
+    assert not (tmp_path / "report.html").exists()
+
+
 def test_run_dir_that_is_a_file_says_so(tmp_path):
     from typer.testing import CliRunner
 

@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from pydantic import TypeAdapter, ValidationError
+
 from aobench.reports.error_taxonomy import classify_error
 from aobench.schemas.result import DIMENSION_NAMES, BenchmarkResult
 
@@ -34,13 +36,21 @@ def _build_tool_use_block(r: BenchmarkResult) -> dict[str, Any]:
     return block
 
 
+class InvalidTaskErrors(ValueError):
+    """The run's task error file cannot be read as a map of exception types."""
+
+
 def read_task_errors(run_dir: Path) -> dict[str, str]:
     """Read unscored task exceptions, absent in older runs and successful batches."""
     path = run_dir / "task_errors.json"
-    if not path.is_file():
+    try:
+        return TypeAdapter(dict[str, str]).validate_json(path.read_bytes(), strict=True)
+    except FileNotFoundError:
         return {}
-    errors: dict[str, str] = json.loads(path.read_text(encoding="utf-8"))
-    return errors
+    except (OSError, ValidationError):
+        raise InvalidTaskErrors(
+            f"Cannot read {path}. Restore a JSON object mapping task IDs to exception type strings."
+        ) from None
 
 
 def build_run_summary(run_dir: str | Path) -> dict[str, Any]:

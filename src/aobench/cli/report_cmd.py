@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Callable
 
 import typer
 
@@ -61,6 +61,17 @@ def _require_completed_run(run_dir: str | Path, *, allow_task_errors: bool = Fal
         _report_empty_run(run_path)
 
 
+def _write_report(run_dir: str, writer: Callable[[str], Path]) -> Path:
+    from aobench.reports.json_report import InvalidTaskErrors
+
+    try:
+        _require_completed_run(run_dir, allow_task_errors=True)
+        return writer(run_dir)
+    except InvalidTaskErrors as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=2) from exc
+
+
 @report_app.command("json")
 def report_json(
     run_dir: Annotated[
@@ -77,9 +88,7 @@ def report_json(
     """Write a JSON summary of all results in a run directory."""
     from aobench.reports.json_report import write_run_summary
 
-    _require_completed_run(run_dir, allow_task_errors=True)
-
-    out_path = write_run_summary(run_dir)
+    out_path = _write_report(run_dir, write_run_summary)
     if output:
         import shutil
 
@@ -113,9 +122,7 @@ def report_html(
     """Write a self-contained HTML report for a run directory."""
     from aobench.reports.html_report import write_html_report
 
-    _require_completed_run(run_dir, allow_task_errors=True)
-
-    out_path = write_html_report(run_dir)
+    out_path = _write_report(run_dir, write_html_report)
     typer.echo(f"HTML report written: {out_path}")
 
 
