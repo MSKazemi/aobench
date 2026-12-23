@@ -527,7 +527,7 @@ LANGFUSE_HOST=http://localhost:3000 aobench run task -t JOB_USR_001 -e env_01 --
 
 Run selected benchmark tasks whose `scoring_readiness` is `ready` or `partial`.
 Uses each task's `environment_id` from its spec, skips blocked tasks with a reason,
-and creates one run directory with a trace and result file for each task run.
+and creates one run directory with a trace and result file for each completed task.
 Displays a `rich` progress bar showing the current task ID, overall progress %,
 elapsed time, and last score.
 
@@ -557,8 +557,12 @@ aobench run all [OPTIONS]
 
 **Output structure:** One run directory (e.g. `data/runs/run_20260318_123456_abc123/`) containing:
 
-- `traces/<task_id>_trace.json` — one trace per task
-- `results/<task_id>_result.json` — one result per task
+- `traces/<task_id>_trace.json` — one trace per completed adapter call
+- `results/<task_id>_result.json` — one result per scored task
+- `task_errors.json` — only when a task raises an exception, even with `--no-report`.
+  Maps task IDs to exception types, for example `{"JOB_RES_001": "TimeoutError"}`.
+  Exception messages and tracebacks may contain private inputs, so they are not
+  copied into these reports. Blocked tasks are skipped, not errors.
 
 **Examples:**
 
@@ -584,8 +588,10 @@ aobench report [OPTIONS] COMMAND [ARGS]...
 
 Every `report` subcommand validates `RUN_DIR` before doing any work. If the path does not
 exist, the command names it and lists up to ten sibling run directories. If it exists but
-holds no completed result files, the command says so separately and prints an offline
-re-run command. Both cases exit with code 2 and print no traceback.
+holds no completed result files, the command normally says so and prints an offline
+re-run command. Both cases exit with code 2 and print no traceback. `report json`
+and `report html` can also report a run where every task raised an exception, if
+the run has recorded task errors.
 
 #### report json
 
@@ -607,6 +613,10 @@ aobench report json [OPTIONS] RUN_DIR
 - `total_cost_usd`, `total_tokens`, `mean_latency_seconds`
 - `error_taxonomy` — counts per HPC error category (see below)
 - `tasks` — per-task rows with all dimension scores, `error_category`, `cost_estimate_usd`, `latency_seconds`
+- `task_errors` — included only for runs with recorded exceptions. These tasks
+  have no score and are excluded from `tasks`, `task_count`, means and hard fails.
+  If all tasks raised, `task_count` is zero and `mean_aggregate_score` is `null`.
+  Older runs without `task_errors.json` retain their original summary format.
 
 **HPC error categories** (`error_category` field per task):
 

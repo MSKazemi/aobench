@@ -374,6 +374,7 @@ def _run_all_for_model(
     )
 
     results: list[tuple[str, "BenchmarkResult | None"]] = []
+    task_errors: dict[str, str] = {}
     with Progress(
         SpinnerColumn(),
         TextColumn("[bold blue]{task.description}"),
@@ -410,6 +411,7 @@ def _run_all_for_model(
                 score_str = f"[green]score={result.aggregate_score:.4f}[/green]"
             except Exception as e:
                 results.append((bench_task.task_id, None))
+                task_errors[bench_task.task_id] = type(e).__name__
                 score_str = f"[red]FAILED: {e}[/red]"
             finally:
                 # Restore original system prompt
@@ -423,6 +425,12 @@ def _run_all_for_model(
                 status=f"{succeeded}/{len(tasks)} done  last={score_str}",
             )
 
+    if task_errors:
+        import json
+
+        (run_dir / "task_errors.json").write_text(
+            json.dumps(task_errors, indent=2, sort_keys=True), encoding="utf-8"
+        )
     finalize_run_artifacts(run_dir, results)
 
     typer.echo(f"\nRun ID: {run_id}  (adapter={adapter_label})")
@@ -435,6 +443,11 @@ def _run_all_for_model(
     if report:
         typer.echo("\nGenerating reports...")
         _generate_reports(run_dir)
+        if not succeeded:
+            typer.echo(
+                f"No tasks completed. Check {run_dir / 'task_errors.json'} and retry.", err=True
+            )
+            raise typer.Exit(1)
 
 
 @run_app.command("all")

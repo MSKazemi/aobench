@@ -34,6 +34,15 @@ def _build_tool_use_block(r: BenchmarkResult) -> dict[str, Any]:
     return block
 
 
+def read_task_errors(run_dir: Path) -> dict[str, str]:
+    """Read unscored task exceptions, absent in older runs and successful batches."""
+    path = run_dir / "task_errors.json"
+    if not path.is_file():
+        return {}
+    errors: dict[str, str] = json.loads(path.read_text(encoding="utf-8"))
+    return errors
+
+
 def build_run_summary(run_dir: str | Path) -> dict[str, Any]:
     """Read all result JSON files from *run_dir* and return a summary dict.
 
@@ -48,12 +57,13 @@ def build_run_summary(run_dir: str | Path) -> dict[str, Any]:
     Returns a dict suitable for JSON serialisation.
     """
     run_dir = Path(run_dir)
+    task_errors = read_task_errors(run_dir)
     results_dir = run_dir / "results"
-    if not results_dir.exists():
+    if not results_dir.exists() and not task_errors:
         raise FileNotFoundError(f"No results/ directory found in {run_dir}")
 
     result_files = sorted(results_dir.glob("*_result.json"))
-    if not result_files:
+    if not result_files and not task_errors:
         raise FileNotFoundError(f"No *_result.json files found in {results_dir}")
 
     results: list[BenchmarkResult] = []
@@ -137,6 +147,7 @@ def build_run_summary(run_dir: str | Path) -> dict[str, Any]:
         "mean_latency_seconds": mean_latency,
         "error_taxonomy": category_counts,
         "qcat_aggregates": qcat_aggregates,
+        **({"task_errors": task_errors} if task_errors else {}),
         "tasks": task_rows,
     }
 
