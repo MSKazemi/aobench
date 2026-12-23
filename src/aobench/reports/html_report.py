@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from html import escape
 from pathlib import Path
 from typing import Any
 
@@ -73,7 +74,7 @@ def _slice_table(table: dict[str, dict[str, Any]]) -> str:
 def build_html_report(run_dir: str | Path) -> str:
     """Return a self-contained HTML string summarising the run."""
     run_dir = Path(run_dir)
-    summary = build_run_summary(run_dir)
+    summary = build_run_summary(run_dir, include_task_errors=True)
     table = role_category_table(summary)
 
     run_id = summary["run_id"]
@@ -83,6 +84,12 @@ def build_html_report(run_dir: str | Path) -> str:
 
     task_rows_html = _task_rows(summary["tasks"])
     slice_html = _slice_table(table)
+    errors_html = ""
+    if errors := summary.get("task_errors"):
+        items = "".join(
+            f"<li>{escape(task_id)}: {escape(error)}</li>" for task_id, error in errors.items()
+        )
+        errors_html = f"<h2>Task errors (excluded from scores)</h2><ul>{items}</ul>"
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -127,6 +134,7 @@ def build_html_report(run_dir: str | Path) -> str:
   <div class="meta-card"><div class="label">Hard Fails</div><div class="value" style="color:{'#c00' if hard_fails else '#2d6a4f'}">{hard_fails}</div></div>
 </div>
 
+{errors_html}
 <h2>Role × Category</h2>
 {slice_html}
 

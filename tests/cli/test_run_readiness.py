@@ -117,6 +117,51 @@ def test_run_all_skips_blocked_tasks_with_a_reason(tmp_path, monkeypatch, run_ca
     assert "Completed: 2/2 tasks" in _output(result)
 
 
+@pytest.mark.parametrize("all_failed", [False, True])
+@pytest.mark.parametrize("report", [True, False])
+def test_run_all_retains_task_errors_in_reports(tmp_path, monkeypatch, all_failed, report):
+    from aobench.adapters.direct_qa_adapter import DirectQAAdapter
+
+    original = DirectQAAdapter.run
+
+    def run(self, context):
+        if context.task.task_id == "JOB_RES_001":
+            raise TimeoutError("private provider details")
+        if all_failed:
+            raise ValueError("private input")
+        return original(self, context)
+
+    monkeypatch.setattr(DirectQAAdapter, "run", run)
+    root = _mini_corpus(tmp_path)
+    runs = tmp_path / "runs"
+    runner = CliRunner()
+    args = ["run", "all", "--benchmark", str(root), "--output", str(runs)]
+    result = runner.invoke(app, args + (["--report"] if report else ["--no-report"]))
+    assert result.exit_code == (1 if all_failed and report else 0), _output(result)
+    (run_dir,) = runs.iterdir()
+    summary_path = run_dir / "run_summary.json"
+    assert summary_path.exists() == report
+    expected = {"JOB_RES_001": "TimeoutError"}
+    if all_failed:
+        expected["JOB_USR_001"] = "ValueError"
+    if report:
+        assert json.loads(summary_path.read_text(encoding="utf-8"))["task_errors"] == expected
+        assert "TimeoutError" in (run_dir / "report.html").read_text(encoding="utf-8")
+
+    regenerated = runner.invoke(app, ["report", "json", str(run_dir), "--json"])
+    assert regenerated.exit_code == 0, _output(regenerated)
+    summary = json.loads(regenerated.stdout)
+    assert summary["task_errors"] == expected
+    assert summary["hard_fail_count"] == 0
+    assert summary["task_count"] == len(summary["tasks"]) == 2 - len(expected)
+    if all_failed:
+        assert summary["mean_aggregate_score"] is None
+    else:
+        (scored,) = summary["tasks"]
+        assert scored["task_id"] == "JOB_USR_001"
+        assert summary["mean_aggregate_score"] == round(scored["aggregate_score"], 4)
+
+
 def test_run_task_refuses_a_blocked_task_before_running(tmp_path, run_calls):
     result = CliRunner().invoke(
         app,
