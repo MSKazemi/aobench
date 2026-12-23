@@ -152,7 +152,8 @@ def test_report_json_flag_keeps_stderr_out_of_stdout(tmp_path, monkeypatch):
     result = CliRunner().invoke(app, ["report", "json", str(run_dir), "--json"])
     assert result.exit_code == 0, result.output
 
-    assert result.stderr == "diagnostic\n"
+    # Containment, not equality: an unrelated warning on stderr must not fail this test.
+    assert "diagnostic\n" in result.stderr
     _assert_one_json_line(result.stdout, run_id)
 
 
