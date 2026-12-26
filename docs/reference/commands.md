@@ -530,6 +530,8 @@ Uses each task's `environment_id` from its spec, skips blocked tasks with a reas
 and creates one run directory with a trace and result file for each completed task.
 Displays a `rich` progress bar showing the current task ID, overall progress %,
 elapsed time, and last score.
+With or without reports, `run all` finishes every selected model before exiting
+with status 1 if any model completed zero tasks.
 
 ```bash
 aobench run all [OPTIONS]
