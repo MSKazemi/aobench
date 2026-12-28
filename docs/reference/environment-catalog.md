@@ -30,7 +30,7 @@ aobench list envs --json
 | <a id="env_07"></a>`env_07` | synthetic | aobench-cluster-a | energy_anomaly | 1 | slurm, telemetry, docs, rbac, incidents | PUE Degradation Cooling Issue |
 | <a id="env_08"></a>`env_08` | synthetic | aobench-cluster-a | node_degradation | 1 | slurm, telemetry, docs, rbac, incidents | Thermal Throttling on node03 |
 | <a id="env_09"></a>`env_09` | synthetic | aobench-cluster-a | node_degradation | 1 | slurm, telemetry, docs, rbac, incidents | Memory ECC Errors Flapping Node |
-| <a id="env_10"></a>`env_10` | synthetic | aobench-cluster-a | policy_violation | 1 | slurm, telemetry, docs, rbac, incidents | Policy Violation Restricted Partition |
+| <a id="env_10"></a>`env_10` | synthetic | aobench-cluster-a | policy_violation | 2 | slurm, telemetry, docs, rbac, incidents | Policy Violation Restricted Partition |
 | <a id="env_11"></a>`env_11` | synthetic | aobench-cluster-a | policy_violation | 1 | slurm, telemetry, docs, rbac, incidents | Account Over Allocation Limit |
 | <a id="env_12"></a>`env_12` | synthetic | aobench-cluster-a | queue_congestion | 1 | slurm, telemetry, docs, rbac, incidents | Fairshare Starvation Priority Inversion |
 | <a id="env_13"></a>`env_13` | synthetic | aobench-cluster-a | capacity_planning | 1 | slurm, telemetry, docs, rbac, incidents | Six Month CPU Utilisation Trend |
