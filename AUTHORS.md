@@ -259,6 +259,10 @@ Added when a first PR merges, newest last.
   ([PR #117](https://github.com/MSKazemi/aobench/pull/117)), checked that they fail when the
   behaviour breaks, and stated plainly what they do not claim.
 
+- **Anas Bedraoui** ([@AnasBedr](https://github.com/AnasBedr)) — HF-01 release
+  integrity methodology: frozen-split and corpus inventory, fail-closed metadata scope,
+  provenance and score-integrity disclosures, and regression controls ([#97](https://github.com/MSKazemi/aobench/issues/97)).
+
 ## Reported and tested
 
 Not every contribution is a commit. The people below ran AOBench somewhere the maintainer

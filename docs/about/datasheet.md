@@ -1,6 +1,6 @@
 ---
 title: "Datasheet for the AOBench corpus"
-description: "Datasheets-for-Datasets record for the AOBench benchmark corpus: motivation, composition, collection process, preprocessing, uses, distribution, and maintenance of the 88 tasks and 29 environment snapshot bundles."
+description: "Datasheets-for-Datasets record for the AOBench benchmark corpus: motivation, composition, collection process, preprocessing, uses, distribution, and maintenance of the 90 tasks and 29 environment snapshot bundles."
 keywords:
   - datasheet for datasets
   - benchmark dataset documentation
@@ -205,7 +205,9 @@ DOIs.
 
 **When?** Continuously since the first public release; each tagged release is archived.
 
-**Under what licence?** Apache-2.0, code and corpus alike.
+**Under what licence?** Apache-2.0 for project code and the synthetic corpus. M100
+grounded bundles record CC BY 4.0 for derived data in their provenance files; preserve
+source attribution and verify redistribution conditions before external dataset publication.
 
 **Have any third parties imposed restrictions?**
 The derived M100 bundles depend on CINECA's public ExaData release; users publishing

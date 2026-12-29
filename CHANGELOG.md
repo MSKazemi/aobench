@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added — HF release scope audit
+
+- Added a read-only corpus inventory and explicit, fail-closed dev metadata selection for
+  HF-01 (#97); documented source rights and known score-integrity holds. No scores,
+  task specs, sealed splits or publication artifacts changed.
+
 ### Fixed — distinguish the current corpus from the v0.4.1 release
 
 - Corrected the documented task counts on `main` and labelled the v0.4.1
