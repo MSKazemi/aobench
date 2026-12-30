@@ -228,7 +228,7 @@ def _build_exporter(langfuse: bool) -> "LangfuseExporter | None":
 
 def _generate_reports(run_dir: Path) -> None:
     from aobench.reports.html_report import write_html_report
-    from aobench.reports.json_report import write_run_summary
+    from aobench.reports.json_report import write_run_summary, read_task_errors
     from aobench.reports.slices import format_table_text, role_category_table
     from aobench.reports.json_report import build_run_summary
 
@@ -236,7 +236,7 @@ def _generate_reports(run_dir: Path) -> None:
     typer.echo(f"  JSON report : {json_path}")
     html_path = write_html_report(str(run_dir))
     typer.echo(f"  HTML report : {html_path}")
-    summary = build_run_summary(str(run_dir), include_task_errors=True)
+    summary = build_run_summary(str(run_dir), task_errors=read_task_errors(run_dir))
     table = role_category_table(summary)
     typer.echo(f"\nRole × Category scores  (run: {summary['run_id']})\n")
     typer.echo(format_table_text(table))

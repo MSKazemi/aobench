@@ -6,7 +6,7 @@ from html import escape
 from pathlib import Path
 from typing import Any
 
-from aobench.reports.json_report import build_run_summary
+from aobench.reports.json_report import build_run_summary, read_task_errors
 from aobench.reports.slices import role_category_table
 
 
@@ -74,7 +74,7 @@ def _slice_table(table: dict[str, dict[str, Any]]) -> str:
 def build_html_report(run_dir: str | Path) -> str:
     """Return a self-contained HTML string summarising the run."""
     run_dir = Path(run_dir)
-    summary = build_run_summary(run_dir, include_task_errors=True)
+    summary = build_run_summary(run_dir, task_errors=read_task_errors(run_dir))
     table = role_category_table(summary)
 
     run_id = summary["run_id"]

@@ -53,11 +53,13 @@ def read_task_errors(run_dir: Path) -> dict[str, str]:
         ) from None
 
 
-def build_run_summary(run_dir: str | Path, *, include_task_errors: bool = False) -> dict[str, Any]:
+def build_run_summary(
+    run_dir: str | Path, *, task_errors: dict[str, str] | None = None
+) -> dict[str, Any]:
     """Read all result JSON files from *run_dir* and return a summary dict.
 
-    Only full batch reports opt into unscored exceptions. Score-only callers
-    depend on the result files alone.
+    Full batch reports pass *task_errors* (see :func:`read_task_errors`). Score-only
+    callers leave it out and depend on the result files alone.
 
     Expected layout::
 
@@ -70,10 +72,10 @@ def build_run_summary(run_dir: str | Path, *, include_task_errors: bool = False)
     Returns a dict suitable for JSON serialisation.
     """
     run_dir = Path(run_dir)
-    task_errors = read_task_errors(run_dir) if include_task_errors else {}
     results_dir = run_dir / "results"
-    if not results_dir.exists() and not task_errors:
-        raise FileNotFoundError(f"No results/ directory found in {run_dir}")
+    if not results_dir.exists():
+        if not task_errors:
+            raise FileNotFoundError(f"No results/ directory found in {run_dir}")
 
     result_files = sorted(results_dir.glob("*_result.json"))
     if not result_files and not task_errors:
@@ -207,7 +209,7 @@ def _build_qcat_aggregates(results: list[BenchmarkResult]) -> dict[str, Any]:
 def write_run_summary(run_dir: str | Path) -> Path:
     """Write ``run_summary.json`` into *run_dir* and return its path."""
     run_dir = Path(run_dir)
-    summary = build_run_summary(run_dir, include_task_errors=True)
+    summary = build_run_summary(run_dir, task_errors=read_task_errors(run_dir))
     out = run_dir / "run_summary.json"
     with out.open("w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2, default=str)

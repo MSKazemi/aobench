@@ -189,7 +189,7 @@ def test_summary_without_task_errors_keeps_its_shape(tmp_path):
 
     run_dir = tmp_path / _run_all_tasks(tmp_path)
 
-    assert "task_errors" not in build_run_summary(run_dir, include_task_errors=True)
+    assert "task_errors" not in build_run_summary(run_dir, task_errors={})
 
 
 def test_missing_run_dir_has_an_actionable_error(tmp_path):
