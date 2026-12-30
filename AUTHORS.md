@@ -266,6 +266,11 @@ Added when a first PR merges, newest last.
   ([PR #119](https://github.com/MSKazemi/aobench/pull/119)), saying plainly that this does
   not explain the original intermittent failure, so the issue stays open.
 
+- **@Alok-mad98** — made `aobench run all` record which tasks raised, show them in the JSON
+  and HTML reports, and finish every model before exiting 1 when one completed nothing
+  ([PR #120](https://github.com/MSKazemi/aobench/pull/120), part of
+  [#91](https://github.com/MSKazemi/aobench/issues/91)).
+
 ## Reported and tested
 
 Not every contribution is a commit. The people below ran AOBench somewhere the maintainer

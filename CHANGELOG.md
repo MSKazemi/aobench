@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Fixed — keep task exceptions in batch reports
+
+- `aobench run all` now records which tasks raised exceptions and their exception
+  types (#91). JSON and HTML reports include these failures even when regenerated
+  after `--no-report`. They remain separate from scored tasks and hard fails;
+  scores and historical runs are unchanged.
+- `aobench run all` finishes every selected model before exiting with status 1
+  if any model completed zero tasks, regardless of whether reports are enabled.
+
 ### Fixed — distinguish the current corpus from the v0.4.1 release
 
 - Corrected the documented task counts on `main` and labelled the v0.4.1
