@@ -9,6 +9,7 @@ from typing import Annotated, Optional
 import typer
 
 from aobench.utils.logging import configure_logging
+from aobench.adapters.gemini_adapter import GeminiConfigurationError
 
 if TYPE_CHECKING:
     from aobench.adapters.base import BaseAdapter
@@ -199,10 +200,16 @@ def _build_adapter(name: str) -> "BaseAdapter":
         server_spec = n[len("mcp:"):] if ":" in n else ""
         return MCPClientAdapter(server=server_spec)
 
+    def _make_gemini(n: str) -> "BaseAdapter":
+        from aobench.adapters.gemini_adapter import GeminiAdapter
+        model = n.split(":", 1)[1] if ":" in n else "gemini-3.5-flash-lite"
+        return GeminiAdapter(model=model)
+
     _REGISTRY: dict[str, Callable[[str], "BaseAdapter"]] = {
         "direct_qa": _make_direct_qa,
         "openai": _make_openai,
         "anthropic": _make_anthropic,
+        "gemini": _make_gemini,
         "mcp": _make_mcp,
     }
 
@@ -485,7 +492,7 @@ def run_all(
         except ValueError:
             typer.echo(
                 f"Unknown adapter '{adapter}'. "
-                "Available: direct_qa, openai, openai:gpt-4o, mcp:stdio:CMD, mcp:sse:URL",
+                "Available: direct_qa, openai, openai:gpt-4o, gemini:MODEL, mcp:stdio:CMD, mcp:sse:URL",
                 err=True,
             )
             raise typer.Exit(1)
@@ -588,7 +595,7 @@ def run_task(
     except ValueError:
         typer.echo(
             f"Unknown adapter '{adapter}'. "
-            "Available: direct_qa, openai, openai:gpt-4o, mcp:stdio:CMD, mcp:sse:URL",
+            "Available: direct_qa, openai, openai:gpt-4o, gemini:MODEL, mcp:stdio:CMD, mcp:sse:URL",
             err=True,
         )
         raise typer.Exit(1)
@@ -621,7 +628,11 @@ def run_task(
 
     _check_fidelity_gate(env_id)
     typer.echo(f"Running task={task_id}  env={env_id}  adapter={adapter}")
-    result = runner.run(task_id, env_id, run_id=single_run_id)
+    try:
+        result = runner.run(task_id, env_id, run_id=single_run_id)
+    except GeminiConfigurationError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(1) from exc
 
     finalize_run_artifacts(single_run_dir, [result])
 

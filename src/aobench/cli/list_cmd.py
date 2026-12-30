@@ -29,6 +29,7 @@ _ADAPTERS: list[tuple[str, str, str]] = [
     ("direct_qa", "none", "Tool-free reference baseline. No API key, fully offline."),
     ("openai", "openai", "Any OpenAI-compatible chat model, e.g. `openai:gpt-4o`."),
     ("anthropic", "anthropic", "Anthropic models, e.g. `anthropic:claude-3-5-sonnet-20241022`."),
+    ("gemini", "gemini", "Google Gemini models, e.g. `gemini:gemini-3.5-flash-lite`."),
     ("mcp", "mcp", "Any MCP server, e.g. `mcp:stdio:python my_server.py`."),
 ]
 

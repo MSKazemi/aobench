@@ -72,7 +72,7 @@ def derive_facts() -> dict[str, object]:
         "qcats": sorted(qcats),
         "roles": sorted(roles),
         "scoring_dimensions": _scoring_dimensions(),
-        "adapters": ["direct_qa", "openai", "anthropic", "mcp"],
+        "adapters": ["direct_qa", "openai", "anthropic", "gemini", "mcp"],
         "tool_families": ["slurm", "telemetry", "docs", "rbac", "facility"],
         "test_files_total": test_file_count,
         "tests_collected": collected_test_count,

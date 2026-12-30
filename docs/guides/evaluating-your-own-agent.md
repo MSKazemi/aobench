@@ -1,6 +1,6 @@
 ---
 title: "Evaluate your own agent with AOBench"
-description: "Three ways to run your own AI agent through the AOBench HPC benchmark: point the MCP adapter at your server, point the OpenAI adapter at any compatible endpoint, or write a ~40-line custom adapter."
+description: "Run your own AI agent through AOBench using MCP, an OpenAI-compatible endpoint, native Google Gemini support, or a custom adapter."
 keywords:
   - evaluate my own agent
   - custom benchmark adapter
@@ -12,7 +12,7 @@ keywords:
 
 AOBench evaluates *systems*, not just models. Anything that can receive an operational
 question and return an answer — optionally calling tools along the way — can be scored.
-There are three routes, in increasing order of effort.
+Choose one of the four routes below.
 
 ## Route 1 — your agent speaks MCP (no code)
 
@@ -43,7 +43,28 @@ aobench run all --adapter openai:your-model-name --split dev
     (`gpt-4o`). A provider silently updating an alias is the most common reason a
     re-run does not reproduce — see [versioning](../about/versioning.md).
 
-## Route 3 — write an adapter (about 40 lines)
+## Route 3 — use Google Gemini (no code)
+
+Install the optional SDK from your AOBench checkout and set an API key in your
+environment or `.env` file.
+
+```bash
+uv sync --extra gemini
+export GEMINI_API_KEY='your-api-key'
+uv run aobench run task --task JOB_USR_001 --env env_01 --adapter gemini:gemini-3.5-flash-lite
+```
+
+`GOOGLE_API_KEY` is also supported and takes precedence when both keys are set.
+The bare `--adapter gemini` uses `gemini-3.5-flash-lite`. Supply `gemini:<model>` to
+select another model available to your account.
+
+The adapter translates the permitted tool definitions into Gemini function
+declarations, executes requests through the role-filtered tool registry, and sends
+the results back to Gemini. Traces include tool results, permission denials, and
+token usage, including generated thinking tokens. Each task allows up to ten model
+requests. Automated tests use a mocked client and run without API credentials.
+
+## Route 4 — write an adapter (about 40 lines)
 
 For a bespoke agent — a multi-agent system, a research prototype, something with its
 own planner — implement one method.
