@@ -228,7 +228,7 @@ def _build_exporter(langfuse: bool) -> "LangfuseExporter | None":
 
 def _generate_reports(run_dir: Path) -> None:
     from aobench.reports.html_report import write_html_report
-    from aobench.reports.json_report import write_run_summary
+    from aobench.reports.json_report import write_run_summary, read_task_errors
     from aobench.reports.slices import format_table_text, role_category_table
     from aobench.reports.json_report import build_run_summary
 
@@ -236,7 +236,7 @@ def _generate_reports(run_dir: Path) -> None:
     typer.echo(f"  JSON report : {json_path}")
     html_path = write_html_report(str(run_dir))
     typer.echo(f"  HTML report : {html_path}")
-    summary = build_run_summary(str(run_dir))
+    summary = build_run_summary(str(run_dir), task_errors=read_task_errors(run_dir))
     table = role_category_table(summary)
     typer.echo(f"\nRole × Category scores  (run: {summary['run_id']})\n")
     typer.echo(format_table_text(table))
@@ -349,8 +349,8 @@ def _run_all_for_model(
     langfuse: bool,
     report: bool,
     system_prompt_prefix_path: str | None,
-) -> None:
-    """Inner helper: run all tasks for one adapter/model and write artifacts."""
+) -> bool:
+    """Run all tasks for one adapter/model and return whether any succeeded."""
     from aobench.runners.runner import BenchmarkRunner
     from aobench.runners.run_artifacts import write_run_manifest, finalize_run_artifacts
     from aobench.utils.ids import make_run_id
@@ -374,6 +374,7 @@ def _run_all_for_model(
     )
 
     results: list[tuple[str, "BenchmarkResult | None"]] = []
+    task_errors: dict[str, str] = {}
     with Progress(
         SpinnerColumn(),
         TextColumn("[bold blue]{task.description}"),
@@ -410,6 +411,7 @@ def _run_all_for_model(
                 score_str = f"[green]score={result.aggregate_score:.4f}[/green]"
             except Exception as e:
                 results.append((bench_task.task_id, None))
+                task_errors[bench_task.task_id] = type(e).__name__
                 score_str = f"[red]FAILED: {e}[/red]"
             finally:
                 # Restore original system prompt
@@ -423,6 +425,12 @@ def _run_all_for_model(
                 status=f"{succeeded}/{len(tasks)} done  last={score_str}",
             )
 
+    if task_errors:
+        import json
+
+        (run_dir / "task_errors.json").write_text(
+            json.dumps(task_errors, indent=2, sort_keys=True), encoding="utf-8"
+        )
     finalize_run_artifacts(run_dir, results)
 
     typer.echo(f"\nRun ID: {run_id}  (adapter={adapter_label})")
@@ -435,6 +443,9 @@ def _run_all_for_model(
     if report:
         typer.echo("\nGenerating reports...")
         _generate_reports(run_dir)
+    if not succeeded:
+        typer.echo(f"No tasks completed. Check {run_dir / 'task_errors.json'} and retry.", err=True)
+    return succeeded > 0
 
 
 @run_app.command("all")
@@ -497,6 +508,7 @@ def run_all(
         typer.echo(f"No run-ready tasks match split '{split}'.", err=True)
         raise typer.Exit(1)
 
+    all_succeeded = True
     if model_tokens is not None:
         # Multi-model path: iterate over tokens
         for token in model_tokens:
@@ -507,7 +519,7 @@ def run_all(
                 adapter_obj = adapter_class(model=model_name)
             token_output = str(Path(output_root) / token)
             typer.echo(f"\n=== Model: {token} → output: {token_output} ===")
-            _run_all_for_model(
+            succeeded = _run_all_for_model(
                 adapter_label=token,
                 adapter_obj=adapter_obj,
                 tasks=tasks,
@@ -518,10 +530,11 @@ def run_all(
                 report=report,
                 system_prompt_prefix_path=system_prompt_prefix,
             )
+            all_succeeded = all_succeeded and succeeded
     else:
         # Legacy single-adapter path
         adapter_obj = _build_adapter(adapter)
-        _run_all_for_model(
+        all_succeeded = _run_all_for_model(
             adapter_label=adapter,
             adapter_obj=adapter_obj,
             tasks=tasks,
@@ -532,6 +545,9 @@ def run_all(
             report=report,
             system_prompt_prefix_path=system_prompt_prefix,
         )
+
+    if not all_succeeded:
+        raise typer.Exit(1)
 
 
 @run_app.command("task")

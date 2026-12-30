@@ -259,6 +259,18 @@ Added when a first PR merges, newest last.
   ([PR #117](https://github.com/MSKazemi/aobench/pull/117)), checked that they fail when the
   behaviour breaks, and stated plainly what they do not claim.
 
+- **Stefan Manja** ([@manjast](https://github.com/manjast)) — worked out on
+  [issue #72](https://github.com/MSKazemi/aobench/issues/72) that one stderr line could fail
+  the `report json --json` test, because `result.output` carries both streams. Then made the
+  test read stdout alone and added a second one that puts noise on stderr
+  ([PR #119](https://github.com/MSKazemi/aobench/pull/119)), saying plainly that this does
+  not explain the original intermittent failure, so the issue stays open.
+
+- **@Alok-mad98** — made `aobench run all` record which tasks raised, show them in the JSON
+  and HTML reports, and finish every model before exiting 1 when one completed nothing
+  ([PR #120](https://github.com/MSKazemi/aobench/pull/120), part of
+  [#91](https://github.com/MSKazemi/aobench/issues/91)).
+
 - **Anas Bedraoui** ([@AnasBedr](https://github.com/AnasBedr)) — HF-01 release
   integrity methodology: frozen-split and corpus inventory, fail-closed metadata scope,
   provenance and score-integrity disclosures, and regression controls ([#97](https://github.com/MSKazemi/aobench/issues/97)).

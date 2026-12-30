@@ -208,6 +208,8 @@ DOIs.
 **Under what licence?** Apache-2.0 for project code and the synthetic corpus. M100
 grounded bundles record CC BY 4.0 for derived data in their provenance files; preserve
 source attribution and verify redistribution conditions before external dataset publication.
+The [time-aggregated telemetry release](https://doi.org/10.5281/zenodo.7541722) and
+[July 2022 job-table release](https://doi.org/10.5281/zenodo.7590565) both record CC BY 4.0.
 
 **Have any third parties imposed restrictions?**
 The derived M100 bundles depend on CINECA's public ExaData release; users publishing

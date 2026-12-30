@@ -59,7 +59,7 @@ need something that is not here, ask in
 | | |
 |---|---|
 | Current version | 0.4.1 |
-| Licence | Apache-2.0 (code and corpus) |
+| Licence | Apache-2.0 (project code and synthetic corpus); M100-derived data: CC BY 4.0 (see datasheet for attribution and redistribution review) |
 | Language | Python ≥ 3.10 |
 | Tasks | 90 (82 synthetic + 8 grounded in real Marconi100 data) |
 | Environments | 29 (23 synthetic + 6 grounded) |

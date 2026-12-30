@@ -105,6 +105,10 @@ def inventory(root: Path) -> dict:
     shared = {
         row["environment_id"] for row in rows if row["split"] == "dev"
     } & {row["environment_id"] for row in rows if row["split"] == "test"}
+    # Internal-only flag: exporters must not infer that an eligible dev
+    # task authorizes copying its environment bundle or exposing held-out evidence.
+    for row in rows:
+        row["environment_shared_with_test"] = row["environment_id"] in shared
     return {
         "schema_version": 1, "scope": "internal audit only; no release authorization",
         "version": facts["version"], "counts": measured,
