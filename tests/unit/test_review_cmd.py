@@ -199,7 +199,7 @@ def test_reviewing_a_real_corpus_task_does_not_fail():
     # The whole corpus was reviewed by a human already; a checker that fails it is wrong.
     result = runner.invoke(app, ["review", "task", "JOB_USR_001", "--json"])
     assert result.exit_code == 0, result.output
-    assert json.loads(result.output)["failed"] == 0
+    assert json.loads(result.stdout)["failed"] == 0
 
 
 # Tasks that already fail the mechanical review on `main`. Every one of them grants a tool
@@ -247,7 +247,7 @@ def test_the_known_failures_all_share_one_cause():
     # If this ever fails, the list above has grown a second meaning and needs splitting.
     for task_id in sorted(_KNOWN_FAILING):
         result = runner.invoke(app, ["review", "task", task_id, "--json"])
-        tools = next(c for c in json.loads(result.output)["checks"] if c["item"] == "Tools")
+        tools = next(c for c in json.loads(result.stdout)["checks"] if c["item"] == "Tools")
         assert tools["status"] == "FAIL"
         assert "unknown tool famil" in tools["detail"], f"{task_id}: {tools['detail']}"
 
@@ -256,14 +256,14 @@ def test_a_broken_environment_reference_fails(tmp_path):
     spec = _write(tmp_path, environment_id="env_does_not_exist")
     result = runner.invoke(app, ["review", "task", str(spec), "--json"])
     assert result.exit_code == 1
-    assert _status(result.output, "Environment") == "FAIL"
+    assert _status(result.stdout, "Environment") == "FAIL"
 
 
 def test_schema_violation_fails(tmp_path):
     spec = _write(tmp_path, qcat="NOT_A_QCAT")
     result = runner.invoke(app, ["review", "task", str(spec), "--json"])
     assert result.exit_code == 1
-    assert _status(result.output, "Schema") == "FAIL"
+    assert _status(result.stdout, "Schema") == "FAIL"
 
 
 def test_unknown_task_id_exits_with_suggestions():
@@ -274,7 +274,7 @@ def test_unknown_task_id_exits_with_suggestions():
 def test_json_output_is_machine_readable(tmp_path):
     spec = _write(tmp_path)
     result = runner.invoke(app, ["review", "task", str(spec), "--json"])
-    payload = json.loads(result.output)
+    payload = json.loads(result.stdout)
     assert payload["task_id"] == "DOCS_DES_900"
     assert payload["ok"] is True
     assert {c["item"] for c in payload["checks"]} == {
@@ -295,10 +295,10 @@ def test_a_scaffold_fails_the_machine_readable_review(tmp_path):
 
     result = runner.invoke(app, ["review", "task", str(dest), "--json"])
     assert result.exit_code != 0, result.output
-    payload = json.loads(result.output)
+    payload = json.loads(result.stdout)
     assert payload["failed"] == 0
     assert payload["ok"] is False
-    assert _status(result.output, "Finished") == "TODO"
+    assert _status(result.stdout, "Finished") == "TODO"
 
 
 def test_a_scaffold_human_review_does_not_claim_no_failures(tmp_path):

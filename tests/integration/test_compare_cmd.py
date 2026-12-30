@@ -177,8 +177,8 @@ def test_compare_runs_json_flag_emits_clean_json_on_stdout(tmp_path):
     assert result.exit_code == 0
 
     # Nothing but a single JSON object on stdout: no banner, no table, no trailing blank line.
-    assert result.output.count("\n") == 1
-    data = json.loads(result.output)
+    assert result.stdout.count("\n") == 1
+    data = json.loads(result.stdout)
 
     assert data["summary"]["improved"] == 2
     assert data["summary"]["regressed"] == 2
@@ -198,7 +198,7 @@ def test_compare_runs_json_flag_matches_output_file(tmp_path):
     ])
     assert result.exit_code == 0
 
-    stdout_data = json.loads(result.output)
+    stdout_data = json.loads(result.stdout)
     file_data = json.loads(out.read_text(encoding="utf-8"))
     assert stdout_data == file_data
 
@@ -217,7 +217,7 @@ def test_compare_runs_json_reports_absolute_hard_fail_counts(tmp_path):
 
     runner = CliRunner()
     data = json.loads(
-        runner.invoke(app, ["compare", "runs", str(run_dir_a), str(run_dir_b), "--json"]).output
+        runner.invoke(app, ["compare", "runs", str(run_dir_a), str(run_dir_b), "--json"]).stdout
     )
     assert data["hard_fail_count_a"] == 1
     assert data["hard_fail_count_b"] == 0

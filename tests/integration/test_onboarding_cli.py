@@ -81,7 +81,7 @@ def test_doctor_fails_when_the_corpus_is_missing(monkeypatch: pytest.MonkeyPatch
 def test_info_json_is_parseable_and_reports_the_corpus() -> None:
     result = runner.invoke(app, ["info", "--json"])
     assert result.exit_code == 0, result.output
-    payload = json.loads(result.output)
+    payload = json.loads(result.stdout)
     assert payload["corpus"]["tasks"] > 0
     assert payload["corpus"]["environments"] > 0
     assert "aobench_version" in payload
@@ -101,7 +101,7 @@ def test_list_tasks_from_outside_a_checkout() -> None:
 def test_list_tasks_filters_compose() -> None:
     result = runner.invoke(app, ["list", "tasks", "--qcat", "JOB", "--role", "sysadmin", "--json"])
     assert result.exit_code == 0, result.output
-    rows = json.loads(result.output)
+    rows = json.loads(result.stdout)
     assert rows, "expected at least one JOB/sysadmin task"
     assert all(r["qcat"] == "JOB" and r["role"] == "sysadmin" for r in rows)
 
@@ -117,7 +117,7 @@ def test_list_tasks_ids_only_emits_bare_ids() -> None:
 def test_list_envs_reports_grounding() -> None:
     result = runner.invoke(app, ["list", "envs", "--json"])
     assert result.exit_code == 0, result.output
-    rows = json.loads(result.output)
+    rows = json.loads(result.stdout)
     assert {"synthetic", "real-M100"} >= {r["grounding"] for r in rows}
 
 
@@ -132,10 +132,10 @@ def test_list_adapters_needs_no_corpus(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_list_coverage_totals_match_the_corpus_size() -> None:
     result = runner.invoke(app, ["list", "coverage", "--json"])
     assert result.exit_code == 0, result.output
-    payload = json.loads(result.output)
+    payload = json.loads(result.stdout)
 
     tasks_result = runner.invoke(app, ["list", "tasks", "--json"])
-    corpus_size = len(json.loads(tasks_result.output))
+    corpus_size = len(json.loads(tasks_result.stdout))
 
     assert payload["total_tasks"] == corpus_size
     assert sum(row["total"] for row in payload["qcat_role_counts"]) == corpus_size
@@ -148,7 +148,7 @@ def test_list_coverage_json_matches_the_table() -> None:
     assert json_result.exit_code == 0, json_result.output
     assert table_result.exit_code == 0, table_result.output
 
-    payload = json.loads(json_result.output)
+    payload = json.loads(json_result.stdout)
     for row in payload["qcat_role_counts"]:
         assert row["qcat"] in table_result.output
         assert str(row["total"]) in table_result.output
@@ -156,7 +156,7 @@ def test_list_coverage_json_matches_the_table() -> None:
 
 def test_list_coverage_calls_out_thin_cells() -> None:
     result = runner.invoke(app, ["list", "coverage", "--json"])
-    payload = json.loads(result.output)
+    payload = json.loads(result.stdout)
     assert payload["thin_cells"], "expected at least one thin cell in the current corpus"
     for cell in payload["thin_cells"]:
         qcat, code = cell.rsplit("_", 1)
@@ -172,8 +172,8 @@ def test_list_coverage_m100_subset_matches_grounded_task_count() -> None:
     """
     coverage_result = runner.invoke(app, ["list", "coverage", "--json"])
     grounded_result = runner.invoke(app, ["list", "tasks", "--grounded", "--json"])
-    payload = json.loads(coverage_result.output)
-    grounded_count = len(json.loads(grounded_result.output))
+    payload = json.loads(coverage_result.stdout)
+    grounded_count = len(json.loads(grounded_result.stdout))
 
     assert sum(row["total"] for row in payload["m100_grounded_counts"]) == grounded_count
     assert payload["m100_grounded_total"] == grounded_count
@@ -204,7 +204,7 @@ def test_list_coverage_counts_tasks_with_an_unknown_qcat_or_role(
         , encoding="utf-8")
 
     monkeypatch.setenv("AOBENCH_BENCHMARK_ROOT", str(tmp_path))
-    payload = json.loads(runner.invoke(app, ["list", "coverage", "--json"]).output)
+    payload = json.loads(runner.invoke(app, ["list", "coverage", "--json"]).stdout)
 
     assert payload["total_tasks"] == 4
     assert sum(row["total"] for row in payload["qcat_role_counts"]) == 4
