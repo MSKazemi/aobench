@@ -91,6 +91,15 @@ bundle. An answer that is correct about the real world but unsupported by the sn
 scores badly. That is the intended behaviour, and it is also a source of false
 negatives.
 
+### No test for weakening evidence
+
+AOBench does not measure whether an agent changes its answer, or says it is less sure,
+when part of the evidence is missing. `aobench robustness` repeats the identical run, so
+it shows run-to-run variation only. Running a task against a full and a truncated copy
+of a snapshot is possible by hand, but the gold answer assumes the full evidence, so the
+score on the truncated copy is not meaningful. Suggested by @kr1shhna in
+[discussion #42](https://github.com/MSKazemi/aobench/discussions/42).
+
 ### Contamination is possible and only partly mitigated
 
 Task specs are public and on GitHub, so they may be in a model's training data. Tasks
