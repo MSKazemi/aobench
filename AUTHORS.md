@@ -259,6 +259,13 @@ Added when a first PR merges, newest last.
   ([PR #117](https://github.com/MSKazemi/aobench/pull/117)), checked that they fail when the
   behaviour breaks, and stated plainly what they do not claim.
 
+- **Stefan Manja** ([@manjast](https://github.com/manjast)) — worked out on
+  [issue #72](https://github.com/MSKazemi/aobench/issues/72) that one stderr line could fail
+  the `report json --json` test, because `result.output` carries both streams. Then made the
+  test read stdout alone and added a second one that puts noise on stderr
+  ([PR #119](https://github.com/MSKazemi/aobench/pull/119)), saying plainly that this does
+  not explain the original intermittent failure, so the issue stays open.
+
 ## Reported and tested
 
 Not every contribution is a commit. The people below ran AOBench somewhere the maintainer
