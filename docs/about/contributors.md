@@ -72,11 +72,11 @@ they worked on; the line underneath says it in words.
 </li>
 <li>
   <span class="wall-avatar">
-    <img src="https://github.com/TrueFurina.png?size=144" alt="" loading="lazy">
+    <span class="wall-initials" aria-hidden="true">D</span>
     <span class="wall-badge" aria-hidden="true">📖</span>
   </span>
   <span class="wall-name">Dream</span>
-  <span class="wall-handle"><a href="https://github.com/TrueFurina">@TrueFurina</a></span>
+  <span class="wall-handle">@TrueFurina</span>
   <span class="wall-role">Contributor</span>
   <span class="wall-tag">The first-10-minutes path</span>
 </li>
@@ -178,7 +178,7 @@ they worked on; the line underneath says it in words.
   <span class="wall-name">Ammari Majd</span>
   <span class="wall-handle"><a href="https://github.com/AmeriMajd">@AmeriMajd</a></span>
   <span class="wall-role">Contributor</span>
-  <span class="wall-tag">A security policy that matches what ships</span>
+  <span class="wall-tag">A security policy that matches what ships &middot; native Gemini adapter</span>
 </li>
 <li>
   <span class="wall-avatar">
@@ -189,6 +189,46 @@ they worked on; the line underneath says it in words.
   <span class="wall-handle"><a href="https://github.com/Zhuyuyangyy">@Zhuyuyangyy</a></span>
   <span class="wall-role">Contributor</span>
   <span class="wall-tag">Malformed tool arguments no longer abort a task</span>
+</li>
+<li>
+  <span class="wall-avatar">
+    <img src="https://github.com/manjast.png?size=144" alt="" loading="lazy">
+    <span class="wall-badge" aria-hidden="true">🔎</span>
+  </span>
+  <span class="wall-name">Stefan Manja</span>
+  <span class="wall-handle"><a href="https://github.com/manjast">@manjast</a></span>
+  <span class="wall-role">Contributor</span>
+  <span class="wall-tag">JSON tests that survive noise on stderr</span>
+</li>
+<li>
+  <span class="wall-avatar">
+    <img src="https://github.com/Alok-mad98.png?size=144" alt="" loading="lazy">
+    <span class="wall-badge" aria-hidden="true">🔎</span>
+  </span>
+  <span class="wall-name">Alok-mad98</span>
+  <span class="wall-handle"><a href="https://github.com/Alok-mad98">@Alok-mad98</a></span>
+  <span class="wall-role">Contributor</span>
+  <span class="wall-tag">Batch runs keep the tasks that raised</span>
+</li>
+<li>
+  <span class="wall-avatar">
+    <img src="https://github.com/yisuanwang.png?size=144" alt="" loading="lazy">
+    <span class="wall-badge" aria-hidden="true">🧩</span>
+  </span>
+  <span class="wall-name">Junhao Chen</span>
+  <span class="wall-handle"><a href="https://github.com/yisuanwang">@yisuanwang</a></span>
+  <span class="wall-role">Contributor</span>
+  <span class="wall-tag">SEC_RES_002, a researcher role-boundary task</span>
+</li>
+<li>
+  <span class="wall-avatar">
+    <img src="https://github.com/AnasBedr.png?size=144" alt="" loading="lazy">
+    <span class="wall-badge" aria-hidden="true">🔎</span>
+  </span>
+  <span class="wall-name">Anas Bedraoui</span>
+  <span class="wall-handle"><a href="https://github.com/AnasBedr">@AnasBedr</a></span>
+  <span class="wall-role">Contributor</span>
+  <span class="wall-tag">Release-scope audit and split integrity</span>
 </li>
 </ul>
 
@@ -202,7 +242,7 @@ they worked on; the line underneath says it in words.
 | [@atiqur-rahman-pro](https://github.com/atiqur-rahman-pro) | `ruff check` over `scripts/` — the 55 generators behind the catalogs, RBAC pages and paper tables, previously outside every gate | [#45](https://github.com/MSKazemi/aobench/pull/45) |
 | [@atiqur-rahman-pro](https://github.com/atiqur-rahman-pro) | The rubric reliability gate now computes `ICC(A,1)`, the statistic it had always documented, instead of `ICC1` | [#46](https://github.com/MSKazemi/aobench/pull/46) |
 | [@Barshana24](https://github.com/Barshana24) | `mypy --strict` clean across `cli/` — narrowed, not silenced — plus a latent `None`-comparison crash found and filed rather than folded in | [#50](https://github.com/MSKazemi/aobench/pull/50) |
-| [@TrueFurina](https://github.com/TrueFurina) | *Your first 10 minutes with AOBench* — one unbranched path from `git clone` to reading a score, the route the five existing pages never drew | [#52](https://github.com/MSKazemi/aobench/pull/52) |
+| @TrueFurina | *Your first 10 minutes with AOBench* — one unbranched path from `git clone` to reading a score, the route the five existing pages never drew | [#52](https://github.com/MSKazemi/aobench/pull/52) |
 | [@lorenzo-benites](https://github.com/lorenzo-benites) | `mypy --strict` clean across `reports/`, `leaderboard/` and `judge/`, and a judge that now rejects a non-object JSON reply instead of returning it as a dict | [#53](https://github.com/MSKazemi/aobench/pull/53), [#54](https://github.com/MSKazemi/aobench/pull/54), [#55](https://github.com/MSKazemi/aobench/pull/55) |
 | [@lorenzo-benites](https://github.com/lorenzo-benites) | `scorers/` from 26 `mypy --strict` errors to 1, including the reachable Anthropic content-block bug in the rubric judge | [#59](https://github.com/MSKazemi/aobench/pull/59) |
 | [@Akimbo92i](https://github.com/Akimbo92i) | The last ten `mypy --strict` errors, in the five mock HPC tools every task runs through — `tools` now carries no budget at all, so it cannot rot back | [#64](https://github.com/MSKazemi/aobench/pull/64) |
@@ -221,6 +261,11 @@ they worked on; the line underneath says it in words.
 | [@Sivadheeraj5356](https://github.com/Sivadheeraj5356) | Offline tests that pin seeded reset determinism and isolation between `AOBenchEnv` episodes | [#117](https://github.com/MSKazemi/aobench/pull/117) |
 | [@AmeriMajd](https://github.com/AmeriMajd) | `SECURITY.md` rewritten to describe the shipped servers and a private reporting channel; corpus counts corrected across the docs, with a check so they stay current | [#116](https://github.com/MSKazemi/aobench/pull/116), [#118](https://github.com/MSKazemi/aobench/pull/118) |
 | [@Zhuyuyangyy](https://github.com/Zhuyuyangyy) | Malformed OpenAI tool arguments come back to the model as a tool error instead of dropping the task from the run | [#111](https://github.com/MSKazemi/aobench/pull/111) |
+| [@manjast](https://github.com/manjast) | JSON tests read stdout alone, so a warning on stderr can no longer fail them | [#119](https://github.com/MSKazemi/aobench/pull/119), [#125](https://github.com/MSKazemi/aobench/pull/125) |
+| [@Alok-mad98](https://github.com/Alok-mad98) | `run all` records which tasks raised, shows them in reports, and finishes every model before failing | [#120](https://github.com/MSKazemi/aobench/pull/120) |
+| [@yisuanwang](https://github.com/yisuanwang) | `SEC_RES_002`, a researcher task on a held job and role boundaries, with its own offline audit | [#122](https://github.com/MSKazemi/aobench/pull/122) |
+| [@AnasBedr](https://github.com/AnasBedr) | A read-only release-scope audit that holds back locked, unready or rights-unclear tasks by default | [#123](https://github.com/MSKazemi/aobench/pull/123) |
+| [@AmeriMajd](https://github.com/AmeriMajd) | A native Google Gemini adapter, tested offline with a mocked client | [#126](https://github.com/MSKazemi/aobench/pull/126) |
 
 This is a young project and that is a short list. It is worth reading anyway, because one
 of those contributions has already paid for itself: the CLI tests in #25 failed
@@ -296,6 +341,16 @@ and it does not require a commit.
   <span class="wall-handle"><a href="https://github.com/adhabnr-ux">@adhabnr-ux</a></span>
   <span class="wall-role">Design input</span>
   <span class="wall-tag">Eval-interchange mapping &middot; the hard-constraint question</span>
+</li>
+<li>
+  <span class="wall-avatar">
+    <img src="https://github.com/kr1shhna.png?size=144" alt="" loading="lazy">
+    <span class="wall-badge" aria-hidden="true">🧩</span>
+  </span>
+  <span class="wall-name">kr1shhna</span>
+  <span class="wall-handle"><a href="https://github.com/kr1shhna">@kr1shhna</a></span>
+  <span class="wall-role">Design input</span>
+  <span class="wall-tag">The missing-evidence question</span>
 </li>
 </ul>
 

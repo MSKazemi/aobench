@@ -81,7 +81,7 @@ baseline over the same split finishes in under a minute.
 
 ### Which models and agents can I evaluate?
 
-Anything reachable through one of the four adapters: `direct_qa` (baseline), `openai`
+Anything reachable through one of the five adapters: `direct_qa` (baseline), `openai`
 (any OpenAI-compatible endpoint, including local servers), `anthropic`, and `mcp` (any
 MCP server, which is the general escape hatch). To evaluate a bespoke agent, write a
 ~40-line adapter — see [evaluate your own agent](../guides/evaluating-your-own-agent.md).

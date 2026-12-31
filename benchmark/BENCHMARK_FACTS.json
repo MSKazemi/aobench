@@ -43,8 +43,8 @@
     "rbac",
     "facility"
   ],
-  "test_files_total": 98,
-  "tests_collected": 1777,
+  "test_files_total": 99,
+  "tests_collected": 1799,
   "python_requires": ">=3.10",
   "license": "Apache-2.0"
 }

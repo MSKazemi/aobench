@@ -59,7 +59,7 @@ The following table describes the system **as currently implemented**, with path
 | Environment snapshot bundles | 29 (23 synthetic + 6 Marconi100) | `benchmark/environments/` |
 | Mock tool families | 5 (slurm, docs, rbac, telemetry, facility) | `src/aobench/tools/` |
 | Tool methods catalogued | 16 | `benchmark/configs/hpc_tool_catalog.yaml` |
-| Adapters | 4 — `direct_qa`, `openai`, `anthropic`, `mcp` | `src/aobench/adapters/` |
+| Adapters | 5 — `direct_qa`, `openai`, `anthropic`, `gemini`, `mcp` | `src/aobench/adapters/` |
 | Roles with tasks | 5 — `scientific_user`, `sysadmin`, `facility_admin`, `researcher`, `system_designer` | `src/aobench/schemas/task.py` |
 | QCATs with tasks | 10 — all QCATs covered | [Taxonomy](taxonomy.md) |
 | Weighted scoring dimensions | 7 | `src/aobench/scorers/` |

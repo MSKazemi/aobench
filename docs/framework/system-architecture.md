@@ -126,7 +126,7 @@ benchmark/
 | Environments | 20 snapshot bundles (env_01–env_20) | 26 snapshot bundles (env_01–env_26) |
 | Roles (scored) | 3 (`scientific_user`, `sysadmin`, `facility_admin`) | 5 (all roles, incl. `researcher`, `system_designer`) |
 | QCATs (scored) | 3 (`JOB`, `MON`, `ENERGY`) | 10 (all QCATs) |
-| Adapters | 4 implemented (`direct_qa`, `openai`, `anthropic`, `mcp`) | 4 |
+| Adapters | 5 implemented (`direct_qa`, `openai`, `anthropic`, `gemini`, `mcp`) | 5 |
 | Scorers | 12 scorers across 7 dimensions | 13 scorers (+ WorfEvalScorer) |
 | CLI commands | 9+ commands | 9+ commands |
 

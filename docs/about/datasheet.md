@@ -1,6 +1,6 @@
 ---
 title: "Datasheet for the AOBench corpus"
-description: "Datasheets-for-Datasets record for the AOBench benchmark corpus: motivation, composition, collection process, preprocessing, uses, distribution, and maintenance of the 90 tasks and 29 environment snapshot bundles."
+description: "Datasheets-for-Datasets record for the AOBench benchmark corpus: motivation, composition, collection process, preprocessing, uses, distribution, and maintenance of the 91 tasks and 29 environment snapshot bundles."
 keywords:
   - datasheet for datasets
   - benchmark dataset documentation

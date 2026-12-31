@@ -74,7 +74,7 @@ Added when a first PR merges, newest last.
   gate is dormant until multi-judge scoring is switched on, which makes this the cheapest
   moment it could possibly have been caught.
 
-- **Dream** ([@TrueFurina](https://github.com/TrueFurina)) — wrote
+- **Dream** (@TrueFurina) — wrote
   [Your first 10 minutes with AOBench](https://mskazemi.com/aobench/latest/getting-started/first-10-minutes/),
   the one page the documentation did not have
   ([PR #52](https://github.com/MSKazemi/aobench/pull/52)). Everything a newcomer needed
@@ -249,7 +249,9 @@ Added when a first PR merges, newest last.
   [issue #113](https://github.com/MSKazemi/aobench/issues/113)): the REST and MCP servers and
   their authentication, supported versions, and a private reporting channel in place of
   public issues. Also corrected the corpus counts across the docs and taught `check_facts.py`
-  to catch stale ones ([PR #118](https://github.com/MSKazemi/aobench/pull/118)).
+  to catch stale ones ([PR #118](https://github.com/MSKazemi/aobench/pull/118)). Then added the
+  native Google Gemini adapter ([PR #126](https://github.com/MSKazemi/aobench/pull/126),
+  [issue #34](https://github.com/MSKazemi/aobench/issues/34)).
 
 - **Siva dheeraj** ([@Sivadheeraj5356](https://github.com/Sivadheeraj5356)) — pinned seeded
   reset determinism and episode isolation in `AOBenchEnv` with offline tests
@@ -261,7 +263,9 @@ Added when a first PR merges, newest last.
   the `report json --json` test, because `result.output` carries both streams. Then made the
   test read stdout alone and added a second one that puts noise on stderr
   ([PR #119](https://github.com/MSKazemi/aobench/pull/119)), saying plainly that this does
-  not explain the original intermittent failure, so the issue stays open.
+  not explain the original intermittent failure, so the issue stays open. Followed up by
+  applying the same check to the JSON tests in three more files
+  ([PR #125](https://github.com/MSKazemi/aobench/pull/125)).
 
 - **@Alok-mad98** — made `aobench run all` record which tasks raised, show them in the JSON
   and HTML reports, and finish every model before exiting 1 when one completed nothing
@@ -278,6 +282,10 @@ Added when a first PR merges, newest last.
 - **Anas Bedraoui** ([@AnasBedr](https://github.com/AnasBedr)) — HF-01 release
   integrity methodology: frozen-split and corpus inventory, fail-closed metadata scope,
   provenance and score-integrity disclosures, and regression controls ([#97](https://github.com/MSKazemi/aobench/issues/97)).
+
+- **Junhao Chen** ([@yisuanwang](https://github.com/yisuanwang)) — added `SEC_RES_002`, a
+  researcher task on a held job and role boundaries, with its own offline audit script
+  ([PR #122](https://github.com/MSKazemi/aobench/pull/122)).
 
 ## Reported and tested
 
@@ -346,6 +354,10 @@ is now a fix on `main`.
   question about how interchange formats should model hard constraints in general, before
   any code was written, rather than resolved silently in one direction. It is a real gap in
   the field and not merely in one adapter.
+
+- **@kr1shhna** — asked in [discussion #42](https://github.com/MSKazemi/aobench/discussions/42)
+  whether AOBench tests an agent when part of the evidence is missing. It does not, and
+  [Limitations](docs/about/limitations.md) now says so.
 
 ## Work in flight
 

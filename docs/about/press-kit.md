@@ -66,7 +66,7 @@ need something that is not here, ask in
 | Splits | 70 dev (open) · 21 test (locked) |
 | Roles | 5 · Question categories | 10 |
 | Scoring dimensions | 7 weighted |
-| Adapters | 4 — `direct_qa`, `openai`, `anthropic`, `mcp` |
+| Adapters | 5 — `direct_qa`, `openai`, `anthropic`, `gemini`, `mcp` |
 | DOI | [10.5281/zenodo.21854862](https://doi.org/10.5281/zenodo.21854862) |
 | Repository | <https://github.com/MSKazemi/aobench> |
 | Documentation | <https://mskazemi.com/aobench/> |

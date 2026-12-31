@@ -108,7 +108,7 @@ AOBench/
 │   ├── loaders/, tasks/    # Task discovery, loading, dataset splits, RAG context
 │   ├── environment/        # Snapshot validator, snapshot loader factory
 │   ├── tools/              # Mock SLURM, telemetry, docs, RBAC, facility tools
-│   ├── adapters/           # direct_qa, openai, anthropic, mcp
+│   ├── adapters/           # direct_qa, openai, anthropic, gemini, mcp
 │   ├── runners/            # BenchmarkRunner, TraceWriter, ExecutionContext
 │   ├── scorers/            # 12 scorers across 7 weighted dimensions
 │   ├── reports/            # JSON, HTML, slice, CLEAR scorecard reports
@@ -137,7 +137,7 @@ AOBench/
 ├── prompts/judge/          # LLM-judge rubric + error taxonomy templates
 ├── docs/                   # Documentation (see Documentation section)
 ├── scripts/                # Bundle generation, validity gates, rubric tooling
-└── tests/                  # 98 test files, ~1777 tests (unit + integration)
+└── tests/                  # 99 test files, ~1799 tests (unit + integration)
 ```
 
 ## Quick start
@@ -252,7 +252,7 @@ walkthroughs, and [ROADMAP.md](ROADMAP.md) for surface status and what's next.
 | Environments | **29** deterministic snapshot bundles — 23 synthetic + **6 built from real Marconi100 ExaData** | `benchmark/environments/` |
 | Roles (scored) | 5 — `scientific_user`, `sysadmin`, `facility_admin`, `researcher`, `system_designer` | `src/aobench/schemas/task.py` |
 | QCATs (scored) | 10 — `JOB`, `MON`, `ENERGY`, `PERF`, `DATA`, `SEC`, `FAC`, `ARCH`, `AIOPS`, `DOCS` | `benchmark/tasks/specs/` |
-| Adapters | 4 — `direct_qa`, `openai`, `anthropic`, `mcp` | `src/aobench/adapters/` |
+| Adapters | 5 — `direct_qa`, `openai`, `anthropic`, `gemini`, `mcp` | `src/aobench/adapters/` |
 | Mock tool families | 5 — slurm, docs, rbac, telemetry, facility | `src/aobench/tools/` |
 | Scorers | 12 across 7 dimensions | `src/aobench/scorers/` |
 | Scoring profiles | `alpha0_minimal`, `alpha1_grounding`, `default_hpc_v01` | `benchmark/configs/scoring_profiles.yaml` |

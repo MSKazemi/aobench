@@ -51,7 +51,7 @@ release.
 ## Execution
 
 **Adapter** — the shim that turns "an agent" into something AOBench can run. Four ship
-with the project: `direct_qa`, `openai`, `anthropic`, `mcp`. Implementing
+with the project: `direct_qa`, `openai`, `anthropic`, `gemini`, `mcp`. Implementing
 `BaseAdapter.run(context) -> Trace` is how you evaluate your own system.
 
 **`direct_qa`** — the tool-free reference baseline. Answers from the prompt alone,
