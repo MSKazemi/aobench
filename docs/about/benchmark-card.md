@@ -26,7 +26,7 @@ This card describes the corpus on `main`.
 | **Package version** | 0.4.1 |
 | **Type** | Agent evaluation benchmark + framework |
 | **Domain** | High-Performance Computing operations |
-| **Licence** | Apache-2.0 (code and corpus) |
+| **Licence** | Apache-2.0 (project code and synthetic corpus); M100-derived data: CC BY 4.0 (see datasheet for attribution and redistribution review) |
 | **DOI** | [10.5281/zenodo.21854862](https://doi.org/10.5281/zenodo.21854862) |
 | **Maintainer** | Mohsen Seyedkazemi Ardebili — University of Bologna (DEI) |
 | **Repository** | <https://github.com/MSKazemi/aobench> |

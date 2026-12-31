@@ -13,7 +13,7 @@
 ## Facts
 
 - Disambiguation: AOBench here means the Agent Operations Benchmark for AI agents on HPC systems. It is unrelated to `aobench`, the older ambient-occlusion ray-tracing microbenchmark by Syoyo Fujita (github.com/syoyo/aobench).
-- Language: Python (>= 3.10; 3.12 recommended, CI covers 3.12-3.14). License: Apache-2.0.
+- Language: Python (>= 3.10; 3.12 recommended, CI covers 3.12-3.14). License: Apache-2.0 (project code and synthetic corpus); M100-derived data: CC BY 4.0.
 - Six of the 29 environments and eight of the 88 tasks are grounded in real operational data from CINECA's 980-node Marconi100 Tier-0 supercomputer (the public M100 ExaData release), not synthesised.
 - Scope (v0.4): 88 tasks (80 synthetic core across 10 QCATs x 5 roles, plus 8 grounded in the public Marconi100 ExaData dataset), 29 deterministic environment snapshot bundles (23 synthetic + 6 built from real Marconi100 Slurm and telemetry records), 4 adapters (direct_qa, openai, anthropic, mcp), 5 mock tool families (SLURM, telemetry, docs, RBAC, facility), 12 scorers across 7 dimensions.
 - Benchmark splits: 67 dev tasks and 21 held-out test tasks; the test split is locked behind an explicit opt-in environment variable so it cannot be trained against by accident.
@@ -1514,7 +1514,7 @@ applied to a benchmark rather than a model. Companion documents: the
 | **Version** | 0.4.1 |
 | **Type** | Agent evaluation benchmark + framework |
 | **Domain** | High-Performance Computing operations |
-| **Licence** | Apache-2.0 (code and corpus) |
+| **Licence** | Apache-2.0 (project code and synthetic corpus); M100-derived data: CC BY 4.0 (see datasheet for attribution and redistribution review) |
 | **DOI** | [10.5281/zenodo.21854862](https://doi.org/10.5281/zenodo.21854862) |
 | **Maintainer** | Mohsen Seyedkazemi Ardebili — University of Bologna (DEI) |
 | **Repository** | <https://github.com/MSKazemi/aobench> |
@@ -1839,7 +1839,11 @@ DOIs.
 
 **When?** Continuously since the first public release; each tagged release is archived.
 
-**Under what licence?** Apache-2.0, code and corpus alike.
+**Under what licence?** Apache-2.0 for project code and the synthetic corpus. M100
+grounded bundles record CC BY 4.0 for derived data in their provenance files; preserve
+source attribution and verify redistribution conditions before external dataset publication.
+The time-aggregated telemetry release (https://doi.org/10.5281/zenodo.7541722) and
+July 2022 job-table release (https://doi.org/10.5281/zenodo.7590565) both record CC BY 4.0.
 
 **Have any third parties imposed restrictions?**
 The derived M100 bundles depend on CINECA's public ExaData release; users publishing
