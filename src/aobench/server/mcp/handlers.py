@@ -12,7 +12,7 @@ import json
 from typing import Any
 
 from aobench.schemas.trace import Trace
-from aobench.service import BenchmarkService
+from aobench.service import BenchmarkService, RoleForbidden
 
 # ---------------------------------------------------------------------------
 # Tools (side effects)
@@ -35,9 +35,14 @@ def run_task(
     return handle.model_dump(mode="json")
 
 
-def score_trace(svc: BenchmarkService, task_id: str, trace: dict[str, Any]) -> dict[str, Any]:
+def score_trace(
+    svc: BenchmarkService, task_id: str, trace: dict[str, Any], *, expected_role: str | None = None
+) -> dict[str, Any]:
     """Score a previously-captured trace against a task without re-running the agent."""
     parsed = Trace.model_validate(trace)
+    # The governance scorer uses the role recorded on the trace.
+    if expected_role is not None and (parsed.task_id != task_id or parsed.role != expected_role):
+        raise ValueError("Trace must match the selected task ID and its role.")
     return svc.score_trace(task_id, parsed).model_dump(mode="json")
 
 
@@ -80,5 +85,8 @@ def run_report(svc: BenchmarkService, run_id: str) -> str:
     return json.dumps(svc.get_report(run_id, fmt="json").model_dump(), default=str)
 
 
-def run_trace(svc: BenchmarkService, run_id: str) -> str:
-    return svc.get_trace(run_id).model_dump_json()
+def run_trace(svc: BenchmarkService, run_id: str, task_ids: set[str] | None = None) -> str:
+    trace = svc.get_trace(run_id)
+    if task_ids is not None and trace.task_id not in task_ids:
+        raise RoleForbidden("Trace has no matching authorized result.")
+    return trace.model_dump_json()
