@@ -20,6 +20,13 @@
 - Updated generated catalogs and documented corpus counts (91 tasks, 70 dev / 21 test).
   Contributed by Junhao Chen ([@yisuanwang](https://github.com/yisuanwang)).
 
+### Added — native Google Gemini adapter
+
+- Run tasks with `--adapter gemini:<model>` using the optional `google-genai` SDK
+  (`uv sync --extra gemini`). The adapter records tool calls, permission denials,
+  final answers, and token usage. Invalid argument objects return tool errors.
+  Gemini is included in adapter discovery and CLI guidance (#34).
+
 ### Fixed — keep task exceptions in batch reports
 
 - `aobench run all` now records which tasks raised exceptions and their exception

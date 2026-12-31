@@ -61,6 +61,7 @@ dependencies = [
 [project.optional-dependencies]
 openai = ["openai>=1.0"]
 anthropic = ["anthropic>=0.30"]
+gemini = ["google-genai>=1.26.0"]
 mcp = ["mcp>=1.0", "fastmcp>=2.0", "openai>=1.0"]
 langfuse = ["langfuse>=4.0"]
 leaderboard = ["fastapi>=0.136.0", "uvicorn>=0.46.0"]

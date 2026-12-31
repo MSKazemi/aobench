@@ -33,6 +33,7 @@
     "direct_qa",
     "openai",
     "anthropic",
+    "gemini",
     "mcp"
   ],
   "tool_families": [
@@ -43,7 +44,7 @@
     "facility"
   ],
   "test_files_total": 98,
-  "tests_collected": 1775,
+  "tests_collected": 1777,
   "python_requires": ">=3.10",
   "license": "Apache-2.0"
 }

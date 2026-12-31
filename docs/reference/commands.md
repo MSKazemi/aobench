@@ -501,6 +501,9 @@ aobench run task -t JOB_USR_001 -e env_01 -a openai:gpt-4o
 # Run with Anthropic Claude
 aobench run task -t JOB_USR_001 -e env_01 -a anthropic:claude-sonnet-4-6
 
+# Google Gemini (uv sync --extra gemini; set GEMINI_API_KEY or GOOGLE_API_KEY)
+aobench run task -t JOB_USR_001 -e env_01 -a gemini:gemini-3.5-flash-lite
+
 # Run via a local MCP server subprocess
 aobench run task -t JOB_USR_001 -e env_01 -a "mcp:stdio:python my_agent.py"
 
