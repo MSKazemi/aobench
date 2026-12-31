@@ -10,9 +10,6 @@ under [Reported and tested](#reported-and-tested).
 - **Mohsen Seyedkazemi Ardebili** ([@MSKazemi](https://github.com/MSKazemi)) —
   ORCID [0000-0002-1166-6559](https://orcid.org/0000-0002-1166-6559) —
   University of Bologna (DEI)
-- **Andrea Bartolini** —
-  ORCID [0000-0002-1148-2450](https://orcid.org/0000-0002-1148-2450) —
-  University of Bologna (DEI)
 
 ## Contributors
 
@@ -258,6 +255,18 @@ Added when a first PR merges, newest last.
   reset determinism and episode isolation in `AOBenchEnv` with offline tests
   ([PR #117](https://github.com/MSKazemi/aobench/pull/117)), checked that they fail when the
   behaviour breaks, and stated plainly what they do not claim.
+
+- **Stefan Manja** ([@manjast](https://github.com/manjast)) — worked out on
+  [issue #72](https://github.com/MSKazemi/aobench/issues/72) that one stderr line could fail
+  the `report json --json` test, because `result.output` carries both streams. Then made the
+  test read stdout alone and added a second one that puts noise on stderr
+  ([PR #119](https://github.com/MSKazemi/aobench/pull/119)), saying plainly that this does
+  not explain the original intermittent failure, so the issue stays open.
+
+- **@Alok-mad98** — made `aobench run all` record which tasks raised, show them in the JSON
+  and HTML reports, and finish every model before exiting 1 when one completed nothing
+  ([PR #120](https://github.com/MSKazemi/aobench/pull/120), part of
+  [#91](https://github.com/MSKazemi/aobench/issues/91)).
 
 - **Junhao Chen** ([@yisuanwang](https://github.com/yisuanwang)) — SIGS, Tsinghua University
   — added `SEC_RES_002` against unchanged `env_10`, filling the thin `SEC_RES` cell with a

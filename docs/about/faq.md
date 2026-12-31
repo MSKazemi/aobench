@@ -54,7 +54,7 @@ do. See [limitations](limitations.md) for the honest list.
 
 ### Who maintains it?
 
-Mohsen Seyedkazemi Ardebili and Andrea Bartolini, at the Department of Electrical,
+Mohsen Seyedkazemi Ardebili, at the Department of Electrical,
 Electronic and Information Engineering (DEI), University of Bologna. See
 [GOVERNANCE.md](https://github.com/MSKazemi/aobench/blob/main/GOVERNANCE.md) for how
 decisions get made and how you become a maintainer.

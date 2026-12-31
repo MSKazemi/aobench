@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from pydantic import TypeAdapter, ValidationError
+
 from aobench.reports.error_taxonomy import classify_error
 from aobench.schemas.result import DIMENSION_NAMES, BenchmarkResult
 
@@ -34,8 +36,30 @@ def _build_tool_use_block(r: BenchmarkResult) -> dict[str, Any]:
     return block
 
 
-def build_run_summary(run_dir: str | Path) -> dict[str, Any]:
+class InvalidTaskErrors(ValueError):
+    """The run's task error file cannot be read as a map of exception types."""
+
+
+def read_task_errors(run_dir: Path) -> dict[str, str]:
+    """Read unscored task exceptions, absent in older runs and successful batches."""
+    path = run_dir / "task_errors.json"
+    try:
+        return TypeAdapter(dict[str, str]).validate_json(path.read_bytes(), strict=True)
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValidationError):
+        raise InvalidTaskErrors(
+            f"Cannot read {path}. Restore a JSON object mapping task IDs to exception type strings."
+        ) from None
+
+
+def build_run_summary(
+    run_dir: str | Path, *, task_errors: dict[str, str] | None = None
+) -> dict[str, Any]:
     """Read all result JSON files from *run_dir* and return a summary dict.
+
+    Full batch reports pass *task_errors* (see :func:`read_task_errors`). Score-only
+    callers leave it out and depend on the result files alone.
 
     Expected layout::
 
@@ -50,10 +74,11 @@ def build_run_summary(run_dir: str | Path) -> dict[str, Any]:
     run_dir = Path(run_dir)
     results_dir = run_dir / "results"
     if not results_dir.exists():
-        raise FileNotFoundError(f"No results/ directory found in {run_dir}")
+        if not task_errors:
+            raise FileNotFoundError(f"No results/ directory found in {run_dir}")
 
     result_files = sorted(results_dir.glob("*_result.json"))
-    if not result_files:
+    if not result_files and not task_errors:
         raise FileNotFoundError(f"No *_result.json files found in {results_dir}")
 
     results: list[BenchmarkResult] = []
@@ -137,6 +162,7 @@ def build_run_summary(run_dir: str | Path) -> dict[str, Any]:
         "mean_latency_seconds": mean_latency,
         "error_taxonomy": category_counts,
         "qcat_aggregates": qcat_aggregates,
+        **({"task_errors": task_errors} if task_errors else {}),
         "tasks": task_rows,
     }
 
@@ -183,7 +209,7 @@ def _build_qcat_aggregates(results: list[BenchmarkResult]) -> dict[str, Any]:
 def write_run_summary(run_dir: str | Path) -> Path:
     """Write ``run_summary.json`` into *run_dir* and return its path."""
     run_dir = Path(run_dir)
-    summary = build_run_summary(run_dir)
+    summary = build_run_summary(run_dir, task_errors=read_task_errors(run_dir))
     out = run_dir / "run_summary.json"
     with out.open("w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2, default=str)

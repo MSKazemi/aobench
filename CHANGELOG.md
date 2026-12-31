@@ -19,6 +19,15 @@
 - Updated generated catalogs and documented corpus counts (91 tasks, 70 dev / 21 test).
   Contributed by Junhao Chen ([@yisuanwang](https://github.com/yisuanwang)).
 
+### Fixed — keep task exceptions in batch reports
+
+- `aobench run all` now records which tasks raised exceptions and their exception
+  types (#91). JSON and HTML reports include these failures even when regenerated
+  after `--no-report`. They remain separate from scored tasks and hard fails;
+  scores and historical runs are unchanged.
+- `aobench run all` finishes every selected model before exiting with status 1
+  if any model completed zero tasks, regardless of whether reports are enabled.
+
 ### Fixed — distinguish the current corpus from the v0.4.1 release
 
 - Corrected the documented task counts on `main` and labelled the v0.4.1
@@ -1048,8 +1057,8 @@
 
 ### Fixed
 
-- **`CITATION.cff` was missing co-author Andrea Bartolini entirely.** Both authors are now
-  present with ORCIDs and affiliation.
+- **`CITATION.cff` author metadata was incomplete.** Authors now carry ORCIDs and
+  affiliation.
 - Corpus counts were understated across every public surface: 80 tasks / 26 environments →
   **88 / 29**; split 62 dev / 18 test → **67 / 21** (synthetic core 59 / 21).
 - M100 `provenance.json` records cited the wrong first author for the ExaData dataset paper

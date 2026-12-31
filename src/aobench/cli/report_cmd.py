@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Callable
 
 import typer
 
@@ -42,7 +42,7 @@ def _report_empty_run(run_dir: Path) -> None:
     raise typer.Exit(code=2)
 
 
-def _require_completed_run(run_dir: str | Path) -> None:
+def _require_completed_run(run_dir: str | Path, *, allow_task_errors: bool = False) -> None:
     """Guard shared by every ``report`` subcommand; exit 2 if the run is unusable.
 
     The report builders raise ``FileNotFoundError`` for both cases, which Typer
@@ -54,7 +54,22 @@ def _require_completed_run(run_dir: str | Path) -> None:
         _report_missing_run_dir(run_path)
     results_dir = run_path / "results"
     if not results_dir.is_dir() or not any(results_dir.glob("*_result.json")):
+        from aobench.reports.json_report import read_task_errors
+
+        if allow_task_errors and read_task_errors(run_path):
+            return
         _report_empty_run(run_path)
+
+
+def _write_report(run_dir: str, writer: Callable[[str], Path]) -> Path:
+    from aobench.reports.json_report import InvalidTaskErrors
+
+    try:
+        _require_completed_run(run_dir, allow_task_errors=True)
+        return writer(run_dir)
+    except InvalidTaskErrors as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=2) from exc
 
 
 @report_app.command("json")
@@ -73,9 +88,7 @@ def report_json(
     """Write a JSON summary of all results in a run directory."""
     from aobench.reports.json_report import write_run_summary
 
-    _require_completed_run(run_dir)
-
-    out_path = write_run_summary(run_dir)
+    out_path = _write_report(run_dir, write_run_summary)
     if output:
         import shutil
 
@@ -98,6 +111,8 @@ def report_json(
     typer.echo(f"Tasks   : {summary['task_count']}")
     typer.echo(f"Mean score : {summary['mean_aggregate_score']}")
     typer.echo(f"Hard fails : {summary['hard_fail_count']}")
+    if "task_errors" in summary:
+        typer.echo(f"Unscored task errors : {len(summary['task_errors'])}")
 
 
 @report_app.command("html")
@@ -107,9 +122,7 @@ def report_html(
     """Write a self-contained HTML report for a run directory."""
     from aobench.reports.html_report import write_html_report
 
-    _require_completed_run(run_dir)
-
-    out_path = write_html_report(run_dir)
+    out_path = _write_report(run_dir, write_html_report)
     typer.echo(f"HTML report written: {out_path}")
 
 

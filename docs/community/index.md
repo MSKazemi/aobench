@@ -34,7 +34,7 @@ Ordered by how much difference it makes, not by how hard it is:
    Marconi100 would improve this benchmark more than months of our own work.
    See [adding an environment](../guides/adding-an-environment.md).
 2. **Tasks.** Corpus breadth is what limits what AOBench can measure — especially
-   `DATA` and `PERF`, which are thin because neither maintainer is a storage
+   `DATA` and `PERF`, which are thin because the maintainer is not a storage
    specialist. See [adding a task](../guides/adding-a-task.md).
 3. **Results.** Run it on your agent and publish the numbers, including bad ones.
    See the [leaderboard](../leaderboard.md).

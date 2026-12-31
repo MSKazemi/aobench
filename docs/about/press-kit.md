@@ -70,7 +70,7 @@ need something that is not here, ask in
 | DOI | [10.5281/zenodo.21854862](https://doi.org/10.5281/zenodo.21854862) |
 | Repository | <https://github.com/MSKazemi/aobench> |
 | Documentation | <https://mskazemi.com/aobench/> |
-| Maintainers | Mohsen Seyedkazemi Ardebili, Andrea Bartolini — University of Bologna (DEI) |
+| Maintainer | Mohsen Seyedkazemi Ardebili — University of Bologna (DEI) |
 
 These are checked against the corpus in CI, so they are current as of the version
 above. If you are writing something durable, please quote the version too.

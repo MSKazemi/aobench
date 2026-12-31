@@ -117,6 +117,146 @@ def test_run_all_skips_blocked_tasks_with_a_reason(tmp_path, monkeypatch, run_ca
     assert "Completed: 2/2 tasks" in _output(result)
 
 
+@pytest.mark.parametrize("all_failed", [False, True])
+@pytest.mark.parametrize("report", [True, False])
+def test_run_all_retains_task_errors_in_reports(tmp_path, monkeypatch, all_failed, report):
+    from aobench.adapters.direct_qa_adapter import DirectQAAdapter
+
+    original = DirectQAAdapter.run
+
+    def run(self, context):
+        if context.task.task_id == "JOB_RES_001":
+            raise TimeoutError("private provider details")
+        if all_failed:
+            raise ValueError("private input")
+        return original(self, context)
+
+    monkeypatch.setattr(DirectQAAdapter, "run", run)
+    root = _mini_corpus(tmp_path)
+    runs = tmp_path / "runs"
+    runner = CliRunner()
+    args = ["run", "all", "--benchmark", str(root), "--output", str(runs)]
+    result = runner.invoke(app, args + (["--report"] if report else ["--no-report"]))
+    assert result.exit_code == (1 if all_failed else 0), _output(result)
+    (run_dir,) = runs.iterdir()
+    summary_path = run_dir / "run_summary.json"
+    assert summary_path.exists() == report
+    expected = {"JOB_RES_001": "TimeoutError"}
+    if all_failed:
+        expected["JOB_USR_001"] = "ValueError"
+    if report:
+        assert json.loads(summary_path.read_text(encoding="utf-8"))["task_errors"] == expected
+        assert "TimeoutError" in (run_dir / "report.html").read_text(encoding="utf-8")
+
+    regenerated = runner.invoke(app, ["report", "json", str(run_dir), "--json"])
+    assert regenerated.exit_code == 0, _output(regenerated)
+    summary = json.loads(regenerated.stdout)
+    assert summary["task_errors"] == expected
+    assert summary["hard_fail_count"] == 0
+    assert summary["task_count"] == len(summary["tasks"]) == 2 - len(expected)
+    if all_failed:
+        assert summary["mean_aggregate_score"] is None
+    else:
+        (scored,) = summary["tasks"]
+        assert scored["task_id"] == "JOB_USR_001"
+        assert summary["mean_aggregate_score"] == round(scored["aggregate_score"], 4)
+
+
+@pytest.mark.parametrize("report_flag", ["--report", "--no-report"])
+@pytest.mark.parametrize(
+    ("models", "exit_code"),
+    [
+        (("failed", "partial-a"), 1),
+        (("partial-a", "failed"), 1),
+        (("partial-a", "partial-b"), 0),
+    ],
+)
+def test_run_all_finishes_every_model(tmp_path, monkeypatch, models, exit_code, report_flag):
+    from aobench.adapters.direct_qa_adapter import DirectQAAdapter
+
+    calls = []
+
+    class LocalAdapter(DirectQAAdapter):
+        def __init__(self, model):
+            super().__init__()
+            self.model = model
+
+        def run(self, context):
+            calls.append(self.model)
+            if self.model == "failed" or context.task.task_id == "JOB_RES_001":
+                raise TimeoutError("simulated task failure")
+            return super().run(context)
+
+    monkeypatch.setattr("aobench.cli.run_cmd.resolve_model", lambda token: (LocalAdapter, token))
+    root = _mini_corpus(tmp_path)
+    runs = tmp_path / "runs"
+    result = CliRunner().invoke(
+        app,
+        [
+            "run",
+            "all",
+            "--models",
+            ",".join(models),
+            "--benchmark",
+            str(root),
+            "--output",
+            str(runs),
+            report_flag,
+        ],
+    )
+
+    assert calls == [model for model in models for _ in range(2)], _output(result)
+    assert result.exit_code == exit_code, _output(result)
+    for model in models:
+        (run_dir,) = (runs / model).iterdir()
+        errors = json.loads((run_dir / "task_errors.json").read_text(encoding="utf-8"))
+        expected = {"JOB_RES_001": "TimeoutError"}
+        if model == "failed":
+            expected["JOB_USR_001"] = "TimeoutError"
+        assert errors == expected
+        assert (run_dir / "run_summary.json").is_file() == (report_flag == "--report")
+    assert ("No tasks completed." in result.stderr) == (exit_code == 1)
+
+
+@pytest.mark.parametrize("report_flag", ["--report", "--no-report"])
+@pytest.mark.parametrize("have_specs", [False, True])
+def test_run_all_rejects_empty_task_selection(
+    tmp_path, monkeypatch, run_calls, have_specs, report_flag
+):
+    from aobench.benchmark.tasks import dataset_splits
+
+    if have_specs:
+        root = _mini_corpus(tmp_path)
+        monkeypatch.setattr(dataset_splits, "LITE_TASK_IDS", [])
+        expected = "No run-ready tasks match split 'lite'."
+    else:
+        root = tmp_path / "benchmark"
+        (root / "tasks" / "specs").mkdir(parents=True)
+        expected = "No tasks found in"
+    runs = tmp_path / "runs"
+    result = CliRunner().invoke(
+        app,
+        [
+            "run",
+            "all",
+            "--models",
+            "direct_qa,direct_qa",
+            "--split",
+            "lite",
+            "--benchmark",
+            str(root),
+            "--output",
+            str(runs),
+            report_flag,
+        ],
+    )
+
+    assert result.exit_code == 1, _output(result)
+    assert expected in result.stderr
+    assert run_calls == []
+    assert not runs.exists()
+
+
 def test_run_task_refuses_a_blocked_task_before_running(tmp_path, run_calls):
     result = CliRunner().invoke(
         app,

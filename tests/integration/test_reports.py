@@ -109,6 +109,14 @@ def test_html_report_written_to_disk(tmp_path):
     assert "<table" in content
 
 
+def _assert_one_json_line(stdout: str, run_id: str) -> None:
+    # No "Report written:" banner, no human summary lines, no trailing blank line.
+    assert stdout.count("\n") == 1
+    data = json.loads(stdout)
+    assert data["run_id"] == run_id
+    assert data["task_count"] >= 10
+
+
 def test_report_json_flag_emits_clean_json_on_stdout(tmp_path):
     from typer.testing import CliRunner
 
@@ -121,11 +129,32 @@ def test_report_json_flag_emits_clean_json_on_stdout(tmp_path):
     result = runner.invoke(app, ["report", "json", str(run_dir), "--json"])
     assert result.exit_code == 0, result.output
 
-    # No "Report written:" banner, no human summary lines, no trailing blank line.
-    assert result.output.count("\n") == 1
-    data = json.loads(result.output)
-    assert data["run_id"] == run_id
-    assert data["task_count"] >= 10
+    _assert_one_json_line(result.stdout, run_id)
+
+
+def test_report_json_flag_keeps_stderr_out_of_stdout(tmp_path, monkeypatch):
+    import typer
+    from typer.testing import CliRunner
+
+    from aobench.cli.main import app
+    from aobench.reports import json_report
+
+    run_id = _run_all_tasks(tmp_path)
+    run_dir = tmp_path / run_id
+    write_run_summary = json_report.write_run_summary
+
+    def write_with_stderr_noise(run_dir):
+        typer.echo("diagnostic", err=True)
+        return write_run_summary(run_dir)
+
+    monkeypatch.setattr(json_report, "write_run_summary", write_with_stderr_noise)
+
+    result = CliRunner().invoke(app, ["report", "json", str(run_dir), "--json"])
+    assert result.exit_code == 0, result.output
+
+    # Containment, not equality: an unrelated warning on stderr must not fail this test.
+    assert "diagnostic\n" in result.stderr
+    _assert_one_json_line(result.stdout, run_id)
 
 
 def test_report_json_default_output_unchanged(tmp_path):
@@ -141,6 +170,26 @@ def test_report_json_default_output_unchanged(tmp_path):
     assert result.exit_code == 0, result.output
     assert "Report written:" in result.output
     assert f"Run ID  : {run_id}" in result.output
+
+
+def test_html_report_escapes_task_errors(tmp_path):
+    from aobench.reports.html_report import build_html_report
+
+    run_dir = tmp_path / _run_all_tasks(tmp_path)
+    (run_dir / "task_errors.json").write_text('{"<b>id</b>": "<i>Error</i>"}', encoding="utf-8")
+
+    content = build_html_report(run_dir)
+
+    assert "&lt;b&gt;id&lt;/b&gt;: &lt;i&gt;Error&lt;/i&gt;" in content
+    assert "<b>id</b>" not in content
+
+
+def test_summary_without_task_errors_keeps_its_shape(tmp_path):
+    from aobench.reports.json_report import build_run_summary
+
+    run_dir = tmp_path / _run_all_tasks(tmp_path)
+
+    assert "task_errors" not in build_run_summary(run_dir, task_errors={})
 
 
 def test_missing_run_dir_has_an_actionable_error(tmp_path):
@@ -189,6 +238,57 @@ def test_empty_run_has_an_actionable_error(tmp_path):
     assert "Traceback" not in result.output
     assert f"run '{empty_run}' contains no results" in result.output
     assert "aobench run all --adapter direct_qa --split dev" in result.output
+
+
+@pytest.mark.parametrize("subcommand", ["json", "html"])
+@pytest.mark.parametrize(
+    "contents",
+    ['{"private":', '["private"]', '{"private": 42}'],
+    ids=["truncated", "not-an-object", "non-string-value"],
+)
+def test_invalid_task_errors_stop_report_without_exposing_contents(tmp_path, subcommand, contents):
+    from typer.testing import CliRunner
+
+    from aobench.cli.main import app
+
+    (tmp_path / "task_errors.json").write_text(contents, encoding="utf-8")
+    result = CliRunner().invoke(app, ["report", subcommand, str(tmp_path)])
+
+    assert result.exit_code == 2
+    assert "task_errors.json" in result.stderr
+    assert "JSON object" in result.stderr
+    assert "private" not in result.output
+    assert "Traceback" not in result.output
+    assert not (tmp_path / "run_summary.json").exists()
+    assert not (tmp_path / "report.html").exists()
+
+
+@pytest.mark.parametrize("consumer", ["slices", "compare", "service"])
+def test_score_readers_do_not_depend_on_task_errors(tmp_path, consumer):
+    from typer.testing import CliRunner
+
+    from aobench.cli.main import app
+    from aobench.service import BenchmarkService
+
+    service = BenchmarkService(benchmark_root=BENCHMARK_ROOT, output_root=tmp_path)
+    run = service.submit_run("JOB_USR_001", "env_01", "direct_qa", split="dev")
+    run_dir = tmp_path / run.run_id
+
+    def read_scores():
+        if consumer == "service":
+            return service.get_report(run.run_id).payload
+        args = (
+            ["report", "slices", str(run_dir)]
+            if consumer == "slices"
+            else ["compare", "runs", str(run_dir), str(run_dir), "--json"]
+        )
+        result = CliRunner().invoke(app, args)
+        assert result.exit_code == 0, result.exception
+        return result.stdout
+
+    expected = read_scores()
+    (run_dir / "task_errors.json").write_text('{"private":', encoding="utf-8")
+    assert read_scores() == expected
 
 
 def test_run_dir_that_is_a_file_says_so(tmp_path):

@@ -13,7 +13,7 @@ authoritative metadata. In BibTeX:
 @software{aobench,
   title     = {{AOBench}: A Trace-Driven, Role-Aware Benchmark for Agent
                Operations in Realistic Environments},
-  author    = {Seyedkazemi Ardebili, Mohsen and Bartolini, Andrea},
+  author    = {Seyedkazemi Ardebili, Mohsen},
   year      = {2026},
   version   = {0.4.1},
   license   = {Apache-2.0},

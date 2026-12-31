@@ -6,7 +6,6 @@ accountable for whether AOBench's numbers are right.
 | Maintainer | GitHub | Areas | ORCID |
 |---|---|---|---|
 | Mohsen Seyedkazemi Ardebili | [@MSKazemi](https://github.com/MSKazemi) | Everything — framework, corpus, scoring, releases | [0000-0002-1166-6559](https://orcid.org/0000-0002-1166-6559) |
-| Andrea Bartolini | — | Scientific direction, HPC operations, M100 grounding | [0000-0002-1148-2450](https://orcid.org/0000-0002-1148-2450) |
 
 Affiliation: Department of Electrical, Electronic and Information Engineering
 "Guglielmo Marconi" (DEI), University of Bologna, Italy.
@@ -21,7 +20,7 @@ never sees. If one of these is your area, this is an open invitation:
 | **Adapters** | Nobody owns adapter breadth. New agent frameworks appear faster than we add support. |
 | **Reporting & leaderboard** | The reporting pipeline needs an owner with opinions about presentation. |
 | **A2A / MCP surfaces** | Both protocols move quickly; keeping conformance current is real ongoing work. |
-| **Corpus — storage & networking** | `DATA` and `PERF` coverage is thin because neither maintainer is a storage specialist. |
+| **Corpus — storage & networking** | `DATA` and `PERF` coverage is thin because the maintainer is not a storage specialist. |
 | **Corpus — real site data** | We want someone from a facility other than CINECA. |
 | **Windows / macOS support** | Tested on Linux; other platforms get no systematic attention. |
 
