@@ -49,18 +49,6 @@
         "name": "Department of Electrical, Electronic and Information Engineering \"Guglielmo Marconi\" (DEI), University of Bologna",
         "url": "https://www.unibo.it/"
       }
-    },
-    {
-      "@type": "Person",
-      "givenName": "Andrea",
-      "familyName": "Bartolini",
-      "email": "a.bartolini@unibo.it",
-      "@id": "https://orcid.org/0000-0002-1148-2450",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "Department of Electrical, Electronic and Information Engineering \"Guglielmo Marconi\" (DEI), University of Bologna",
-        "url": "https://www.unibo.it/"
-      }
     }
   ],
   "maintainer": {

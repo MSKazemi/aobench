@@ -30,7 +30,7 @@ role, and refuse a request outside its permissions. HPC centres considering
 agent-assisted operations had no instrument with which to make that judgement.
 
 **Who created the dataset and on behalf of whom?**
-Mohsen Seyedkazemi Ardebili and Andrea Bartolini, Department of Electrical, Electronic
+Mohsen Seyedkazemi Ardebili, Department of Electrical, Electronic
 and Information Engineering (DEI), University of Bologna, Italy.
 
 **Who funded the creation of the dataset?**
@@ -141,7 +141,7 @@ content is offensive or sensitive.
   `provenance.json` recording the source window and the transformation applied.
 
 **Who was involved?**
-The two maintainers. No crowdworkers were employed; no compensation question arises.
+The maintainer. No crowdworkers were employed; no compensation question arises.
 
 **Over what timeframe was the data collected?**
 Corpus authoring: 2026. Underlying M100 telemetry: 2020–2022 operational windows, as

@@ -10,9 +10,6 @@ under [Reported and tested](#reported-and-tested).
 - **Mohsen Seyedkazemi Ardebili** ([@MSKazemi](https://github.com/MSKazemi)) —
   ORCID [0000-0002-1166-6559](https://orcid.org/0000-0002-1166-6559) —
   University of Bologna (DEI)
-- **Andrea Bartolini** —
-  ORCID [0000-0002-1148-2450](https://orcid.org/0000-0002-1148-2450) —
-  University of Bologna (DEI)
 
 ## Contributors
 

@@ -28,7 +28,7 @@ This card describes the corpus on `main`.
 | **Domain** | High-Performance Computing operations |
 | **Licence** | Apache-2.0 (code and corpus) |
 | **DOI** | [10.5281/zenodo.21854862](https://doi.org/10.5281/zenodo.21854862) |
-| **Maintainers** | Seyedkazemi Ardebili, Bartolini — University of Bologna (DEI) |
+| **Maintainer** | Mohsen Seyedkazemi Ardebili — University of Bologna (DEI) |
 | **Repository** | <https://github.com/MSKazemi/aobench> |
 
 ## What it measures

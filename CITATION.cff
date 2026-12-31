@@ -19,13 +19,6 @@ authors:
     affiliation: >-
       Department of Electrical, Electronic and Information Engineering
       "Guglielmo Marconi" (DEI), University of Bologna, Italy
-  - family-names: "Bartolini"
-    given-names: "Andrea"
-    email: "a.bartolini@unibo.it"
-    orcid: "https://orcid.org/0000-0002-1148-2450"
-    affiliation: >-
-      Department of Electrical, Electronic and Information Engineering
-      "Guglielmo Marconi" (DEI), University of Bologna, Italy
 repository-code: "https://github.com/MSKazemi/aobench"
 url: "https://mskazemi.com/aobench/"
 doi: "10.5281/zenodo.21854862"

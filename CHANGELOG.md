@@ -1040,8 +1040,8 @@
 
 ### Fixed
 
-- **`CITATION.cff` was missing co-author Andrea Bartolini entirely.** Both authors are now
-  present with ORCIDs and affiliation.
+- **`CITATION.cff` author metadata was incomplete.** Authors now carry ORCIDs and
+  affiliation.
 - Corpus counts were understated across every public surface: 80 tasks / 26 environments →
   **88 / 29**; split 62 dev / 18 test → **67 / 21** (synthetic core 59 / 21).
 - M100 `provenance.json` records cited the wrong first author for the ExaData dataset paper
