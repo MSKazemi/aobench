@@ -89,6 +89,10 @@
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
+         <loc>https://mskazemi.com/aobench/latest/contributions/sec-res-002-audit/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
          <loc>https://mskazemi.com/aobench/latest/framework/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
@@ -174,6 +178,10 @@
     </url>
     <url>
          <loc>https://mskazemi.com/aobench/latest/guides/programmatic-access/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+         <loc>https://mskazemi.com/aobench/latest/integrations/huggingface/release-readiness/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
