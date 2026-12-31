@@ -55,7 +55,7 @@ The following table describes the system **as currently implemented**, with path
 |------|----------|----------------------|
 | Original tasks (JOB / MON / ENERGY) | 30 | `benchmark/tasks/specs/*.json` |
 | HPC v1 tasks (Souza 2025 schema) | 36 | `benchmark/tasks/task_set_v1.json` |
-| **Current task set (all 10 QCATs)** | **90** | `benchmark/tasks/specs/` |
+| **Current task set (all 10 QCATs)** | **91** | `benchmark/tasks/specs/` |
 | Environment snapshot bundles | 29 (23 synthetic + 6 Marconi100) | `benchmark/environments/` |
 | Mock tool families | 5 (slurm, docs, rbac, telemetry, facility) | `src/aobench/tools/` |
 | Tool methods catalogued | 16 | `benchmark/configs/hpc_tool_catalog.yaml` |
@@ -64,7 +64,7 @@ The following table describes the system **as currently implemented**, with path
 | QCATs with tasks | 10 — all QCATs covered | [Taxonomy](taxonomy.md) |
 | Weighted scoring dimensions | 7 | `src/aobench/scorers/` |
 | Scoring profiles | `alpha0_minimal`, `alpha1_grounding`, `default_hpc_v01` | `benchmark/configs/scoring_profiles.yaml` |
-| Dataset split | 69 dev / 21 test | `benchmark/tasks/dataset_splits.py` |
+| Dataset split | 70 dev / 21 test | `benchmark/tasks/dataset_splits.py` |
 | CLI commands | 9 sub-trees (run, validate, lite, report, compare, robustness, clear, leaderboard) | [`COMMANDS.md`](../reference/commands.md) |
 
 ---

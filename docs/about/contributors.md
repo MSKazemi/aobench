@@ -1,7 +1,7 @@
 # Contributors
 
 **Thank you.** AOBench is a benchmark, which means its value is not in the code — it is in
-how carefully the 90 tasks, the 29 environments, the scoring rules, and the documentation
+how carefully the 91 tasks, the 29 environments, the scoring rules, and the documentation
 have been checked by people who were not the person who wrote them. Every fix, every
 question that exposed an unclear page, every "this crashed for me" is that checking. This
 page is where those people are named.

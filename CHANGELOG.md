@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+### Added — `SEC_RES_002` researcher RBAC & partition-feasibility task
+
+- Added `SEC_RES_002` (`dev` split, `exact_match`, unchanged `env_10`) in the thin
+  `SEC_RES` cell, raising the corpus from 90 to 91 tasks (70 `dev` / 21 `test`; 29 of
+  50 QCAT × role cells remain thin). The task requires a `researcher` (`eve`) to
+  combine `slurm.query_jobs`, `slurm.list_partitions`, `rbac.check`, and `docs.retrieve`
+  to show that held job `950100` (`512,000 MB`) exceeds `standard`'s `256,000 MB` node
+  limit by `256,000 MB`, report `researcher` permission boundaries (`slurm.nodes` `read`
+  and `incidents` `read` denied; `slurm.jobs` `read_project` allowed), and select the
+  role-safe `pi_request_restricted_access` path.
+- Added offline deterministic audit `scripts/audit_sec_res_002.py` and provenance note
+  `docs/contributions/sec-res-002-audit.md` verifying adapter-exposed tool reachability
+  across all 11 fields (10 recomputed directly from tool outputs plus the policy-grounded
+  `next_action` literal), targeted negative controls, forbidden `facility` denial, and
+  `direct_qa` failure (`outcome=0.0`).
+- Updated generated catalogs and documented corpus counts (91 tasks, 70 dev / 21 test).
+  Contributed by Junhao Chen ([@yisuanwang](https://github.com/yisuanwang)).
+
 ### Fixed — keep task exceptions in batch reports
 
 - `aobench run all` now records which tasks raised exceptions and their exception

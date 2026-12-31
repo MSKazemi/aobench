@@ -268,6 +268,13 @@ Added when a first PR merges, newest last.
   ([PR #120](https://github.com/MSKazemi/aobench/pull/120), part of
   [#91](https://github.com/MSKazemi/aobench/issues/91)).
 
+- **Junhao Chen** ([@yisuanwang](https://github.com/yisuanwang)) — SIGS, Tsinghua University
+  — added `SEC_RES_002` against unchanged `env_10`, filling the thin `SEC_RES` cell with a
+  deterministic `exact_match` task grounded in shipped `slurm`, `rbac`, and `docs` tools,
+  together with `scripts/audit_sec_res_002.py` verifying adapter-exposed tool reachability
+  across the 11 fields, targeted negative controls, RBAC denial on `facility`, and
+  `direct_qa` failure.
+
 ## Reported and tested
 
 Not every contribution is a commit. The people below ran AOBench somewhere the maintainer
