@@ -287,6 +287,12 @@ Added when a first PR merges, newest last.
   researcher task on a held job and role boundaries, with its own offline audit script
   ([PR #122](https://github.com/MSKazemi/aobench/pull/122)).
 
+- **Chen-Yang Su** ([@chenyangsu](https://github.com/chenyangsu)), ORCID
+  [0000-0001-6071-4660](https://orcid.org/0000-0001-6071-4660), Stanford University:
+  normalised tool-call names in engagement-aware CuP (`is_engaged`) and `AOBenchEnv` so
+  adapter `family__method` calls and separate `(tool_name, method)` steps match bare and
+  dotted `expected_tool_calls` across the corpus.
+
 ## Reported and tested
 
 Not every contribution is a commit. The people below ran AOBench somewhere the maintainer

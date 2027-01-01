@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Fixed: normalise tool names in engagement-aware CuP and `AOBenchEnv`
+
+- `is_engaged()` (`src/aobench/scorers/engagement.py`) and `AOBenchEnv._handle_tool_call()`
+  (`src/aobench/gym/aobench_env.py`) now normalise adapter `family__method` tool names,
+  dotted `family.method` entries, and separate `(tool_name, method)` fields before matching
+  against `task.expected_tool_calls`. Previously, raw string intersection left `engaged`
+  as `False` and `governance_eng` as `None` for all shipped LLM adapters (`openai`,
+  `anthropic`, `gemini`, `mcp`) across the corpus, and left `AOBenchEnv` unengaged on
+  tasks with dotted `family.method` entries.
+- Aggregate scores, dimension scores, `cup_score`, `hard_fail`, scoring weights, and
+  existing task specs are unchanged.
+
 ### Added — `SEC_RES_002` researcher RBAC & partition-feasibility task
 
 - Added `SEC_RES_002` (`dev` split, `exact_match`, unchanged `env_10`) in the thin
