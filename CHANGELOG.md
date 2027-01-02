@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added — group grants for MCP evaluations
+
+- Authenticated MCP deployments now require a group mapping for evaluating tasks
+  and reading saved runs. Configure `AOBENCH_MCP_GROUP_ROLES` before upgrading.
+  Local use with authentication unset is unchanged.
+
 ### Added — `SEC_RES_002` researcher RBAC & partition-feasibility task
 
 - Added `SEC_RES_002` (`dev` split, `exact_match`, unchanged `env_10`) in the thin

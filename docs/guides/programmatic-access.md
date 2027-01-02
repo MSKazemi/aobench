@@ -154,16 +154,33 @@ server.run()                 # stdio transport by default
 
 ### Authentication (HTTP transport)
 
-For the HTTP transport, enable OAuth 2.1 resource-server auth by setting the JWKS
-environment variables; the server maps JWT claims to HPC roles:
+For HTTP, configure the verifier and map institutional groups to the task roles
+members may evaluate. Existing JWT deployments need a mapping to evaluate tasks.
 
 ```bash
 export AOBENCH_MCP_JWKS_URI="https://issuer.example.com/.well-known/jwks.json"
 export AOBENCH_MCP_ISSUER="https://issuer.example.com/"
 export AOBENCH_MCP_AUDIENCE="aobench-mcp"
+export AOBENCH_MCP_GROUP_ROLES='{"students":["scientific_user"],"staff":["sysadmin","researcher"]}'
 ```
 
-Over the local stdio transport (the default), no auth is required.
+With authentication configured, an absent mapping, missing claim, malformed
+membership or no matching group denies evaluation and run access. The default
+claim is `groups`. Set `AOBENCH_MCP_GROUP_CLAIM` to another top-level claim
+name if needed. A string or list of strings matches group names exactly.
+Members get the union of all matching groups' grants. The five roles are
+`scientific_user`, `sysadmin`, `researcher`, `facility_admin` and `system_designer`.
+
+In this example, a student can run `JOB_USR_001` but needs another grant for
+`JOB_SYS_003`. Asking for five runs requires the same grant as asking for one.
+The task spec fixes the role. A trace submitted for scoring must match both the
+task ID and that role, even if the caller can evaluate both roles.
+
+Reading a saved report or trace requires a grant for every task with a result
+in the run. Catalog metadata needs no evaluation grant.
+
+For local stdio leave the MCP authentication settings unset. This mode is open.
+Do not expose an unconfigured server over HTTP.
 
 ### Drive it from a client
 
