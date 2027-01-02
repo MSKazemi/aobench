@@ -137,7 +137,7 @@ AOBench/
 ├── prompts/judge/          # LLM-judge rubric + error taxonomy templates
 ├── docs/                   # Documentation (see Documentation section)
 ├── scripts/                # Bundle generation, validity gates, rubric tooling
-└── tests/                  # 100 test files, ~1812 tests (unit + integration)
+└── tests/                  # 101 test files, ~1853 tests (unit + integration)
 ```
 
 ## Quick start

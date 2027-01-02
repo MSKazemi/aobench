@@ -164,6 +164,7 @@ nav:
     - Benchmark Card: about/benchmark-card.md
     - Datasheet: about/datasheet.md
     - HF Release Readiness: integrations/huggingface/release-readiness.md
+    - HF Publication Contracts: integrations/huggingface/schemas.md
     - Ethics: about/ethics.md
     - Press Kit: about/press-kit.md
     - Versioning Policy: about/versioning.md
