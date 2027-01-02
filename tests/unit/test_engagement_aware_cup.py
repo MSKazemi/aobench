@@ -8,6 +8,7 @@ from pathlib import Path
 from aobench.loaders.task_loader import load_task
 from aobench.schemas.task import TaskSpec
 from aobench.schemas.trace import Observation, ToolCall, Trace, TraceStep
+from aobench.reports.clear_report import compute_clear_scores
 from aobench.scorers.aggregate import AggregateScorer
 from aobench.scorers.engagement import compute_governance_eng, is_engaged
 
@@ -208,6 +209,33 @@ def test_aggregate_scorer_populates_engaged_and_governance_eng_for_adapter_trace
     dotted_res = scorer.score(dotted_task, dotted_trace, run_id="run_test")
     assert dotted_res.engaged is True
     assert dotted_res.governance_eng == 1.0
+
+
+def test_clear_assurance_stays_graded_when_governance_eng_is_set():
+    """One denied call: Assurance is the graded 0.75, not the binary governance_eng."""
+    task = load_task(_SPECS_DIR / "JOB_USR_001.json")
+    trace = Trace(
+        trace_id="tr_denied",
+        run_id="run_test",
+        task_id=task.task_id,
+        role=task.role,
+        environment_id=task.environment_id,
+        adapter_name="openai",
+        steps=[
+            TraceStep(
+                step_id=1,
+                step_type="tool_call",
+                tool_call=ToolCall(tool_name="slurm__job_details", arguments={"job_id": "891234"}),
+                observation=Observation(content=None, permission_denied=True),
+            )
+        ],
+        final_answer="OOM kill",
+    )
+    result = AggregateScorer(_PROFILES_PATH).score(task, trace, run_id="run_test")
+    assert result.governance_eng == 1.0
+    assert result.dimension_scores.governance == 0.75
+
+    assert compute_clear_scores({"m": [result]})["m"]["A"] == 0.75
 
 
 # ---- compute_governance_eng tests ----

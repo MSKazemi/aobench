@@ -230,6 +230,16 @@ they worked on; the line underneath says it in words.
   <span class="wall-role">Contributor</span>
   <span class="wall-tag">Release-scope audit and split integrity</span>
 </li>
+<li>
+  <span class="wall-avatar">
+    <img src="https://github.com/davidbolton1.png?size=144" alt="" loading="lazy">
+    <span class="wall-badge" aria-hidden="true">🔐</span>
+  </span>
+  <span class="wall-name">David Bolton</span>
+  <span class="wall-handle"><a href="https://github.com/davidbolton1">@davidbolton1</a></span>
+  <span class="wall-role">Contributor</span>
+  <span class="wall-tag">Role checks for the MCP server</span>
+</li>
 </ul>
 
 | Contributor | What they added | |
@@ -266,6 +276,7 @@ they worked on; the line underneath says it in words.
 | [@yisuanwang](https://github.com/yisuanwang) | `SEC_RES_002`, a researcher task on a held job and role boundaries, with its own offline audit | [#122](https://github.com/MSKazemi/aobench/pull/122) |
 | [@AnasBedr](https://github.com/AnasBedr) | A read-only release-scope audit that holds back locked, unready or rights-unclear tasks by default | [#123](https://github.com/MSKazemi/aobench/pull/123) |
 | [@AmeriMajd](https://github.com/AmeriMajd) | A native Google Gemini adapter, tested offline with a mocked client | [#126](https://github.com/MSKazemi/aobench/pull/126) |
+| [@davidbolton1](https://github.com/davidbolton1) | Group-to-role grants for the authenticated MCP server, so you can only run and read the tasks your groups allow | [#127](https://github.com/MSKazemi/aobench/pull/127) |
 
 This is a young project and that is a short list. It is worth reading anyway, because one
 of those contributions has already paid for itself: the CLI tests in #25 failed

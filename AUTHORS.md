@@ -287,6 +287,12 @@ Added when a first PR merges, newest last.
   researcher task on a held job and role boundaries, with its own offline audit script
   ([PR #122](https://github.com/MSKazemi/aobench/pull/122)).
 
+- **David Bolton** ([@davidbolton1](https://github.com/davidbolton1)) — role-based access for
+  the authenticated MCP server: institutional groups grant the task roles a member may
+  evaluate, checked before a run starts and before a saved run is read
+  ([PR #127](https://github.com/MSKazemi/aobench/pull/127), part of
+  [#14](https://github.com/MSKazemi/aobench/issues/14)).
+
 - **Chen-Yang Su** ([@chenyangsu](https://github.com/chenyangsu)), ORCID
   [0000-0001-6071-4660](https://orcid.org/0000-0001-6071-4660), Stanford University:
   normalised tool-call names in engagement-aware CuP (`is_engaged`) and `AOBenchEnv` so
