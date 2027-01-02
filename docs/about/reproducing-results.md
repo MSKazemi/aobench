@@ -83,7 +83,7 @@ estimator over N repeats.
 
 In rough order of likelihood:
 
-1. **Different revision.** Check `git describe --tags` and `git rev-parse HEAD`. The `v0.4.1` tag shipped 88 tasks. Three more landed on `main` while the package still reported `0.4.1`. Compare scores from matching task sets.
+1. **Different revision.** Check `git describe --tags` and `git rev-parse HEAD`. The `v0.4.1` tag shipped 88 tasks. Four more landed on `main` while the package still reported `0.4.1`. Compare scores from matching task sets.
 2. **Different scoring profile.** Dimension weights differ; the aggregate changes even though the per-dimension scores don't.
 3. **Different split.** Dev and test are different task sets.
 4. **The provider changed the model.** The most common cause for hosted models, and the hardest to detect. Pin an explicitly dated model identifier where the provider offers one.

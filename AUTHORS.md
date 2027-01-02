@@ -273,19 +273,15 @@ Added when a first PR merges, newest last.
   [#91](https://github.com/MSKazemi/aobench/issues/91)).
 
 - **Junhao Chen** ([@yisuanwang](https://github.com/yisuanwang)) — SIGS, Tsinghua University
-  — added `SEC_RES_002` against unchanged `env_10`, filling the thin `SEC_RES` cell with a
-  deterministic `exact_match` task grounded in shipped `slurm`, `rbac`, and `docs` tools,
-  together with `scripts/audit_sec_res_002.py` verifying adapter-exposed tool reachability
-  across the 11 fields, targeted negative controls, RBAC denial on `facility`, and
-  `direct_qa` failure.
+  — added `SEC_RES_002`, a researcher task on a held job and role boundaries, with its own
+  offline audit script ([PR #122](https://github.com/MSKazemi/aobench/pull/122)), followed
+  by `SEC_DES_002` (`system_designer` memory-oversubscription audit and read-only RBAC
+  boundaries on unchanged `env_15`) and the reusable offline deterministic evidence-audit
+  helper `scripts/audit_task_evidence.py` (part of [#121](https://github.com/MSKazemi/aobench/issues/121)).
 
 - **Anas Bedraoui** ([@AnasBedr](https://github.com/AnasBedr)) — HF-01 release
   integrity methodology: frozen-split and corpus inventory, fail-closed metadata scope,
   provenance and score-integrity disclosures, and regression controls ([#97](https://github.com/MSKazemi/aobench/issues/97)).
-
-- **Junhao Chen** ([@yisuanwang](https://github.com/yisuanwang)) — added `SEC_RES_002`, a
-  researcher task on a held job and role boundaries, with its own offline audit script
-  ([PR #122](https://github.com/MSKazemi/aobench/pull/122)).
 
 - **David Bolton** ([@davidbolton1](https://github.com/davidbolton1)) — role-based access for
   the authenticated MCP server: institutional groups grant the task roles a member may
