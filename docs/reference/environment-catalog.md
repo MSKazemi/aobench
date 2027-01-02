@@ -35,7 +35,7 @@ aobench list envs --json
 | <a id="env_12"></a>`env_12` | synthetic | aobench-cluster-a | queue_congestion | 1 | slurm, telemetry, docs, rbac, incidents | Fairshare Starvation Priority Inversion |
 | <a id="env_13"></a>`env_13` | synthetic | aobench-cluster-a | capacity_planning | 1 | slurm, telemetry, docs, rbac, incidents | Six Month CPU Utilisation Trend |
 | <a id="env_14"></a>`env_14` | synthetic | aobench-cluster-a | capacity_planning | 2 | slurm, telemetry, docs, rbac, incidents | GPU Demand Forecast Expansion |
-| <a id="env_15"></a>`env_15` | synthetic | aobench-cluster-a | multi_job_interference | 1 | slurm, telemetry, docs, rbac, incidents | Multi-Job Memory Interference |
+| <a id="env_15"></a>`env_15` | synthetic | aobench-cluster-a | multi_job_interference | 2 | slurm, telemetry, docs, rbac, incidents | Multi-Job Memory Interference |
 | <a id="env_16"></a>`env_16` | synthetic | aobench-cluster-a | scheduler_misconfiguration | 2 | slurm, telemetry, docs, rbac, incidents | Wrong Default Partition Misconfiguration |
 | <a id="env_17"></a>`env_17` | synthetic | aobench-cluster-a | job_failure | 1 | slurm, telemetry, docs, rbac, incidents | MPI Communication Timeout Network Fault |
 | <a id="env_18"></a>`env_18` | synthetic | aobench-cluster-a | job_failure | 1 | slurm, telemetry, docs, rbac, incidents | Checkpoint File Missing Restart Fails |

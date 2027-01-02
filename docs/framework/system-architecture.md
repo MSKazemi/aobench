@@ -96,7 +96,7 @@ src/aobench/
 ```
 benchmark/
 ├── tasks/
-│   ├── specs/          91 task JSON files across all 10 QCATs × 5 roles
+│   ├── specs/          92 task JSON files across all 10 QCATs × 5 roles
 │   ├── task_set_v1.json  36 HPC task set v1 tasks (HPCTaskSpec format)
 │   ├── task_set_v3.json  legacy v3 index (80 task IDs)
 │   ├── dataset_splits.py  split manifest and held-out task IDs

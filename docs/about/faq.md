@@ -174,7 +174,7 @@ anyone's permission.
 Twenty-three environments are synthetic, built to cover specific operational
 scenarios. Six are constructed from the public **Marconi100 ExaData** release —
 real Slurm records and real telemetry from CINECA's 980-node Tier-0 supercomputer.
-Eight of the 91 tasks on `main` target those grounded environments. Details in the
+Eight of the 92 tasks on `main` target those grounded environments. Details in the
 [datasheet](datasheet.md) and the [M100 guide](../guides/m100_environments.md).
 
 ### Is any of it personal or sensitive data?

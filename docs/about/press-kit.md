@@ -47,7 +47,7 @@ need something that is not here, ask in
 > operate High-Performance Computing systems. Instead of running against live clusters,
 > every task is evaluated against a frozen environment snapshot with mock HPC tools —
 > SLURM, telemetry, documentation, RBAC policy, facility data — so results are
-> reproducible, portable, and safe to publish. The corpus contains 91 operational tasks
+> reproducible, portable, and safe to publish. The corpus contains 92 operational tasks
 > across ten question categories and five operator roles, with 29 environments, six of
 > them constructed from real operational data from CINECA's 980-node Marconi100 Tier-0
 > supercomputer. Agents are scored on seven weighted dimensions covering the whole
@@ -61,9 +61,9 @@ need something that is not here, ask in
 | Current version | 0.4.1 |
 | Licence | Apache-2.0 (project code and synthetic corpus); M100-derived data: CC BY 4.0 (see datasheet for attribution and redistribution review) |
 | Language | Python ≥ 3.10 |
-| Tasks | 91 (83 synthetic + 8 grounded in real Marconi100 data) |
+| Tasks | 92 (84 synthetic + 8 grounded in real Marconi100 data) |
 | Environments | 29 (23 synthetic + 6 grounded) |
-| Splits | 70 dev (open) · 21 test (locked) |
+| Splits | 71 dev (open) · 21 test (locked) |
 | Roles | 5 · Question categories | 10 |
 | Scoring dimensions | 7 weighted |
 | Adapters | 5 — `direct_qa`, `openai`, `anthropic`, `gemini`, `mcp` |

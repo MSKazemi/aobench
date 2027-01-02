@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+### Added — `SEC_DES_002` system_designer RBAC governance task and reusable audit helper
+
+- Added `SEC_DES_002` (`dev` split, `exact_match`, unchanged `env_15`) in the thin
+  `SEC_DES` cell, raising the corpus from 91 to 92 tasks (71 `dev` / 21 `test`; 28 of
+  50 QCAT × role cells remain thin). The task requires a `system_designer` to combine
+  `slurm.query_jobs`, `slurm.list_partitions`, `rbac.check`, and `docs.retrieve` to
+  quantify `node01`'s `133,120 MB` requested-memory oversubscription across running
+  jobs `990001` and `990002` (`389,120 MB` requested vs `standard`'s `256,000 MB` limit),
+  verify read-only `system_designer` SLURM boundaries (`slurm.*` `read` allowed; `cancel`
+  and `modify` denied), and select the role-safe `escalate_to_sysadmin_scancel_and_cgroup`
+  remediation path.
+- Added reusable offline evidence-audit helper `scripts/audit_task_evidence.py` (with
+  unit tests in `tests/scripts/test_audit_task_evidence.py`), per-task audit
+  `scripts/audit_sec_des_002.py`, and provenance note
+  `docs/contributions/sec-des-002-audit.md`, verifying role-bound tool permissions and
+  adapter schema exposure across `openai`, `anthropic`, and `gemini`, direct tool
+  recomputation for 8 of 9 fields plus the policy-grounded `next_action` literal,
+  targeted negative controls, out-of-scope `facility` denial, and `direct_qa` failure.
+- Updated generated catalogs and documented corpus counts (92 tasks, 71 dev / 21 test).
+  Contributed by Junhao Chen ([@yisuanwang](https://github.com/yisuanwang), part of #121).
+
 ### Added — group grants for MCP evaluations
 
 - Authenticated MCP deployments now require a group mapping for evaluating tasks
