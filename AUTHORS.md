@@ -277,7 +277,7 @@ Added when a first PR merges, newest last.
   deterministic `exact_match` task grounded in shipped `slurm`, `rbac`, and `docs` tools,
   together with `scripts/audit_sec_res_002.py` verifying adapter-exposed tool reachability
   across the 11 fields, targeted negative controls, RBAC denial on `facility`, and
-  `direct_qa` failure.
+  `direct_qa` failure ([PR #122](https://github.com/MSKazemi/aobench/pull/122)).
 
 - **Anas Bedraoui** ([@AnasBedr](https://github.com/AnasBedr)) — HF-01 release
   integrity methodology: frozen-split and corpus inventory, fail-closed metadata scope,
@@ -286,10 +286,6 @@ Added when a first PR merges, newest last.
   comparability rules, so scores from different corpora cannot be ranked together
   ([PR #129](https://github.com/MSKazemi/aobench/pull/129),
   [#98](https://github.com/MSKazemi/aobench/issues/98)).
-
-- **Junhao Chen** ([@yisuanwang](https://github.com/yisuanwang)) — added `SEC_RES_002`, a
-  researcher task on a held job and role boundaries, with its own offline audit script
-  ([PR #122](https://github.com/MSKazemi/aobench/pull/122)).
 
 - **David Bolton** ([@davidbolton1](https://github.com/davidbolton1)) — role-based access for
   the authenticated MCP server: institutional groups grant the task roles a member may
