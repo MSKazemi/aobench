@@ -282,6 +282,10 @@ Added when a first PR merges, newest last.
 - **Anas Bedraoui** ([@AnasBedr](https://github.com/AnasBedr)) — HF-01 release
   integrity methodology: frozen-split and corpus inventory, fail-closed metadata scope,
   provenance and score-integrity disclosures, and regression controls ([#97](https://github.com/MSKazemi/aobench/issues/97)).
+  Also the versioned publication contracts: stable fingerprints, provenance checks and
+  comparability rules, so scores from different corpora cannot be ranked together
+  ([PR #129](https://github.com/MSKazemi/aobench/pull/129),
+  [#98](https://github.com/MSKazemi/aobench/issues/98)).
 
 - **Junhao Chen** ([@yisuanwang](https://github.com/yisuanwang)) — added `SEC_RES_002`, a
   researcher task on a held job and role boundaries, with its own offline audit script

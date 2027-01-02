@@ -228,7 +228,7 @@ they worked on; the line underneath says it in words.
   <span class="wall-name">Anas Bedraoui</span>
   <span class="wall-handle"><a href="https://github.com/AnasBedr">@AnasBedr</a></span>
   <span class="wall-role">Contributor</span>
-  <span class="wall-tag">Release-scope audit and split integrity</span>
+  <span class="wall-tag">Release audit and publication contracts</span>
 </li>
 <li>
   <span class="wall-avatar">
@@ -277,6 +277,7 @@ they worked on; the line underneath says it in words.
 | [@AnasBedr](https://github.com/AnasBedr) | A read-only release-scope audit that holds back locked, unready or rights-unclear tasks by default | [#123](https://github.com/MSKazemi/aobench/pull/123) |
 | [@AmeriMajd](https://github.com/AmeriMajd) | A native Google Gemini adapter, tested offline with a mocked client | [#126](https://github.com/MSKazemi/aobench/pull/126) |
 | [@davidbolton1](https://github.com/davidbolton1) | Group-to-role grants for the authenticated MCP server, so you can only run and read the tasks your groups allow | [#127](https://github.com/MSKazemi/aobench/pull/127) |
+| [@AnasBedr](https://github.com/AnasBedr) | Versioned publication contracts with stable fingerprints, so results from different corpora cannot be ranked together | [#129](https://github.com/MSKazemi/aobench/pull/129) |
 
 This is a young project and that is a short list. It is worth reading anyway, because one
 of those contributions has already paid for itself: the CLI tests in #25 failed
