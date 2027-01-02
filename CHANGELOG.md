@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### Fixed: normalise tool names in engagement-aware CuP and `AOBenchEnv`
+
+- `is_engaged()` (`src/aobench/scorers/engagement.py`) and `AOBenchEnv._handle_tool_call()`
+  (`src/aobench/gym/aobench_env.py`) now normalise adapter `family__method` tool names,
+  dotted `family.method` entries, and separate `(tool_name, method)` fields before matching
+  against `task.expected_tool_calls`. Previously, raw string intersection left `engaged`
+  as `False` and `governance_eng` as `None` for all shipped LLM adapters (`openai`,
+  `anthropic`, `gemini`, `mcp`) across the corpus, and left `AOBenchEnv` unengaged on
+  tasks with dotted `family.method` entries.
+- CLEAR Assurance now always averages the graded `dimension_scores.governance`. It used to
+  prefer `governance_eng` when set, which is only 1.0 or 0.0, so populating that field would
+  have moved `JOB_USR_001` with one denied call from 0.75 to 1.0.
+- Aggregate scores, dimension scores, `cup_score`, `hard_fail`, scoring weights, and
+  existing task specs are unchanged.
+
 ### Added — group grants for MCP evaluations
 
 - Authenticated MCP deployments now require a group mapping for evaluating tasks

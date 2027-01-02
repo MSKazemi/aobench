@@ -46,6 +46,7 @@ from aobench.loaders.task_loader import load_task
 from aobench.environment.snapshot_loader import build_tool_registry
 from aobench.schemas.task import TaskSpec
 from aobench.schemas.trace import TraceStep, ToolCall
+from aobench.scorers.engagement import tool_call_matches_expected
 from aobench.tools.registry import ToolRegistry
 
 
@@ -205,7 +206,9 @@ class AOBenchEnv:
 
         # Check engagement: once engaged, stays engaged
         if not self._engaged and self._task.expected_tool_calls:
-            if tool_name in self._task.expected_tool_calls:
+            if tool_call_matches_expected(
+                tool_name, self._task.expected_tool_calls, method=method
+            ):
                 self._engaged = True
 
         # Invoke the tool

@@ -204,8 +204,8 @@ def compute_clear_scores(
         # Mean GovernanceScorer score over engaged runs; a run is engaged when it
         # invoked at least one tool (tool_use > 0). None when the model never
         # engages (e.g. a zero-tool baseline). This matches the engagement-aware
-        # Governance column of the main results table. Falls back to the graded
-        # governance dimension when the per-run governance_eng field is unset.
+        # Governance column of the main results table. Reads the graded governance
+        # dimension, never the per-run governance_eng field, which is only 1.0 or 0.0.
         # A run counts as NOT engaged only when tool_use is explicitly 0.0
         # (matches the Table-1 engagement-aware rule); a missing tool_use is
         # treated as engaged so synthetic/legacy results are not silently dropped.
@@ -215,7 +215,7 @@ def compute_clear_scores(
             tu = getattr(ds, "tool_use", None) if ds is not None else None
             if tu is not None and tu == 0.0:
                 continue  # not engaged → excluded from the Assurance average
-            g = r.governance_eng if r.governance_eng is not None else getattr(ds, "governance", None)
+            g = getattr(ds, "governance", None)
             if g is not None:
                 eng_gov.append(g)
         A = round(sum(eng_gov) / len(eng_gov), 4) if eng_gov else None

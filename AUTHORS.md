@@ -293,6 +293,12 @@ Added when a first PR merges, newest last.
   ([PR #127](https://github.com/MSKazemi/aobench/pull/127), part of
   [#14](https://github.com/MSKazemi/aobench/issues/14)).
 
+- **Chen-Yang Su** ([@chenyangsu](https://github.com/chenyangsu)), ORCID
+  [0000-0001-6071-4660](https://orcid.org/0000-0001-6071-4660), Stanford University:
+  normalised tool-call names in engagement-aware CuP (`is_engaged`) and `AOBenchEnv` so
+  adapter `family__method` calls and separate `(tool_name, method)` steps match bare and
+  dotted `expected_tool_calls` across the corpus.
+
 ## Reported and tested
 
 Not every contribution is a commit. The people below ran AOBench somewhere the maintainer

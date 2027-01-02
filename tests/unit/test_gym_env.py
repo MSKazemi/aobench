@@ -147,6 +147,28 @@ def test_engaged_flag_set_when_expected_tool_called():
         assert info3["engaged"] is True
 
 
+def test_engaged_flag_set_for_dotted_expected_tool_calls():
+    """Dotted family.method entries in expected_tool_calls match (tool_name, method) steps."""
+    with tempfile.TemporaryDirectory() as tmp:
+        task_dir = Path(tmp)
+        _make_minimal_task(task_dir, expected_tool_calls=["slurm.query_jobs"])
+        env = AOBenchEnv(task_dir=task_dir, env_dir=_ENV_DIR)
+        _, info = env.reset(task_id="TEST_GYM_001", seed=0)
+        assert info["engaged"] is False
+
+        # Same family, different method must not mark the episode engaged
+        _, _, _, _, info_wrong = env.step(
+            {"type": "tool_call", "tool_name": "slurm", "method": "list_partitions", "arguments": "{}"}
+        )
+        assert info_wrong["engaged"] is False
+
+        # Exact matching (family, method) marks the episode engaged
+        _, _, _, _, info_match = env.step(
+            {"type": "tool_call", "tool_name": "slurm", "method": "query_jobs", "arguments": "{}"}
+        )
+        assert info_match["engaged"] is True
+
+
 def test_not_engaged_when_no_expected_tool_calls():
     """Task with no expected_tool_calls → engaged stays False regardless of tool calls."""
     with tempfile.TemporaryDirectory() as tmp:
