@@ -287,6 +287,12 @@ Added when a first PR merges, newest last.
   researcher task on a held job and role boundaries, with its own offline audit script
   ([PR #122](https://github.com/MSKazemi/aobench/pull/122)).
 
+- **David Bolton** ([@davidbolton1](https://github.com/davidbolton1)) — role-based access for
+  the authenticated MCP server: institutional groups grant the task roles a member may
+  evaluate, checked before a run starts and before a saved run is read
+  ([PR #127](https://github.com/MSKazemi/aobench/pull/127), part of
+  [#14](https://github.com/MSKazemi/aobench/issues/14)).
+
 ## Reported and tested
 
 Not every contribution is a commit. The people below ran AOBench somewhere the maintainer
