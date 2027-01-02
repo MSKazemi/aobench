@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added — Hub publication contracts
+
+- Added versioned HF-02 metadata contracts (#98), reproducible release fingerprints,
+  provenance and fail-closed comparable cohorts, with offline validation and null
+  metric semantics. No scoring or publication behavior changed.
+
 ### Added — group grants for MCP evaluations
 
 - Authenticated MCP deployments now require a group mapping for evaluating tasks
